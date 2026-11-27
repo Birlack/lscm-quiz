@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1: Linear Equations — Interactive Business Math Quiz</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    :root {
+      --accent: #0f4c5c;
+      --accent-hover: #0b3a47;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .step-panel {
+      transition: all 0.2s ease;
+    }
+    .math-pill {
+      font-family: 'DejaVu Sans', 'Liberation Sans', ui-monospace, SFMono-Regular, monospace;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3">
+      <div class="mb-2">
+        <a href="../../index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors">
+          &larr; Back to Quiz Hub
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Mathematics for Management &bull; Unit 1</p>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight">Linear Equations &amp; Business Applications Quiz</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle dark mode">
+            Dark Mode
+          </button>
+          <button id="view-mode-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-teal-700/30 dark:border-teal-400/30 bg-teal-50 dark:bg-teal-950/60 text-teal-900 dark:text-teal-200 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition-colors">
+            Focus Mode
+          </button>
+        </div>
+      </div>
+
+      <!-- Score & Progress Bar -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400">
+            Score: <strong id="score-display" class="text-base">0 / 20</strong>
+          </span>
+          <span class="text-slate-400 dark:text-slate-600">|</span>
+          <span class="text-slate-600 dark:text-slate-300">
+            Checked: <strong id="checked-display">0 / 20</strong>
+          </span>
+          <span class="text-slate-400 dark:text-slate-600 hidden sm:inline">|</span>
+          <span class="text-slate-600 dark:text-slate-300 hidden sm:inline">
+            Accuracy: <strong id="accuracy-display">0%</strong>
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="grade-all-btn" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-teal-800 hover:bg-teal-900 text-white transition-colors shadow-sm">
+            Grade &amp; Reveal All
+          </button>
+          <button id="reset-all-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-teal-700 dark:bg-teal-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Reset Confirmation Banner (in-page, no confirm()) -->
+    <div id="reset-confirm-bar" class="hidden mb-5 p-4 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm font-medium text-amber-900 dark:text-amber-200">Clear all typed answers, grades, and revealed solutions?</p>
+      <div class="flex items-center gap-2">
+        <button id="confirm-reset-yes" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-700 text-white">Yes, Reset Quiz</button>
+        <button id="confirm-reset-no" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Instructions & Topic Filters -->
+    <section class="mb-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Type your answer directly inside each answer box and click <strong class="text-teal-800 dark:text-teal-300">Grade &amp; Reveal</strong> (or press <kbd class="px-1.5 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Enter</kbd>). The quiz automatically checks numbers (with or without commas, <span class="font-medium">Br.</span>, or units), percentages, and linear equations, then reveals the step-by-step solution.
+      </p>
+      <div id="filter-bar" class="mt-3 flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Focus Mode Navigator (hidden in All Questions mode) -->
+    <div id="focus-nav" class="hidden mb-4 flex items-center justify-between bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm">
+      <button id="prev-q-btn" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors">
+        &larr; Previous
+      </button>
+      <span id="focus-counter" class="text-sm font-bold text-slate-700 dark:text-slate-200">Question 1 of 20</span>
+      <button id="next-q-btn" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors">
+        Next &rarr;
+      </button>
+    </div>
+
+    <!-- Quiz Cards Container -->
+    <div id="quiz-container" class="space-y-5"></div>
+
+    <!-- Topic Breakdown Summary -->
+    <section id="summary-section" class="mt-8 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+      <h2 class="text-base font-bold text-slate-900 dark:text-white mb-3">Performance by Unit 1 Topic</h2>
+      <div id="topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+  </main>
+
+  <script>
+    const PROBLEMS = [{"id": 1, "section": "Developing Equations of a Line", "topic": "Slope-Intercept Form", "question": "A coffee roastery in Addis Ababa has a fixed monthly setup cost of Br. 3,500 and a variable cost of Br. 18 per kilogram of coffee roasted. Write the linear total cost equation in slope-intercept form (use Y for total cost and X for kilograms roasted).", "placeholder": "e.g. Y = 10X + 200", "answer_display": "Y = 18X + 3,500", "answer_type": "equation_yx", "expected": {"m": 18, "b": 3500}, "unit_hint": "Linear equation in Y and X", "given": "Fixed Cost (Y-intercept, b) = Br. 3,500; Variable Cost per kg (Slope, m) = Br. 18", "formula": "Y = mX + b", "steps": ["Identify the independent variable X (kilograms of coffee roasted) and dependent variable Y (total monthly cost).", "The variable cost per unit gives the slope: m = 18.", "The fixed setup cost gives the Y-intercept: b = 3,500.", "Substitute m = 18 and b = 3,500 into the slope-intercept form Y = mX + b to get Y = 18X + 3,500."]}, {"id": 2, "section": "Developing Equations of a Line", "topic": "Slope-Intercept Form (Application)", "question": "A sales representative earns a fixed weekly base salary of Br. 600 plus a 15% commission on total weekly sales. What is the representative's total weekly salary (in Br.) when weekly sales reach Br. 8,000?", "placeholder": "Enter amount in Br.", "answer_display": "Br. 1,800", "answer_type": "number", "expected": 1800, "unit_hint": "Birr (Br.)", "given": "Fixed salary (b) = Br. 600; Commission rate (m) = 15% = 0.15; Weekly sales (X) = Br. 8,000", "formula": "Y = mX + b", "steps": ["Formulate the weekly salary equation: Y = 0.15X + 600.", "Substitute weekly sales X = 8,000 into the equation: Y = 0.15(8,000) + 600.", "Compute the commission: 0.15 × 8,000 = Br. 1,200.", "Add the base salary: Y = 1,200 + 600 = Br. 1,800."]}, {"id": 3, "section": "Developing Equations of a Line", "topic": "Slope-Point Form", "question": "The relationship between total production cost (Y) and units produced (X) is linear. Total cost increases by Br. 12 for each additional unit made, and the total cost of producing 25 units is Br. 1,100. Find the fixed cost (in Br.).", "placeholder": "Enter fixed cost in Br.", "answer_display": "Br. 800", "answer_type": "number", "expected": 800, "unit_hint": "Birr (Br.)", "given": "Slope (m) = 12; Known point (X1, Y1) = (25, 1,100)", "formula": "Y - Y1 = m(X - X1)", "steps": ["Substitute m = 12 and (X1, Y1) = (25, 1,100) into the slope-point formula: Y - 1,100 = 12(X - 25).", "Expand the right-hand side: Y - 1,100 = 12X - 300.", "Solve for Y: Y = 12X - 300 + 1,100 = 12X + 800.", "The Y-intercept (constant term) represents the fixed cost: Br. 800."]}, {"id": 4, "section": "Developing Equations of a Line", "topic": "Two-Point Form (Slope)", "question": "A print shop charges Br. 1,900 for printing 150 booklets and Br. 3,400 for printing 400 booklets. Assuming a linear cost relationship, what is the variable cost per additional booklet (in Br.)?", "placeholder": "Enter cost per booklet in Br.", "answer_display": "Br. 6", "answer_type": "number", "expected": 6, "unit_hint": "Birr per booklet", "given": "Point 1 (X1, Y1) = (150, 1,900); Point 2 (X2, Y2) = (400, 3,400)", "formula": "m = (Y2 - Y1) / (X2 - X1)", "steps": ["Set (X1, Y1) = (150, 1,900) and (X2, Y2) = (400, 3,400).", "Compute the change in total cost: Y2 - Y1 = 3,400 - 1,900 = 1,500.", "Compute the change in quantity: X2 - X1 = 400 - 150 = 250.", "Divide to find the slope (cost per booklet): m = 1,500 / 250 = Br. 6."]}, {"id": 5, "section": "Developing Equations of a Line", "topic": "Two-Point Form (Prediction)", "question": "A catering service uses a linear pricing model. It charges Br. 4,500 for 50 guests and Br. 7,500 for 100 guests. How much (in Br.) will the service charge for 80 guests?", "placeholder": "Enter total charge in Br.", "answer_display": "Br. 6,300", "answer_type": "number", "expected": 6300, "unit_hint": "Birr (Br.)", "given": "Point 1 (X1, Y1) = (50, 4,500); Point 2 (X2, Y2) = (100, 7,500); Target X = 80 guests", "formula": "m = (Y2 - Y1) / (X2 - X1), then Y - Y1 = m(X - X1)", "steps": ["Find the slope (cost per guest): m = (7,500 - 4,500) / (100 - 50) = 3,000 / 50 = 60.", "Use the slope-point form with (50, 4,500): Y - 4,500 = 60(X - 50) -> Y = 60X - 3,000 + 4,500 -> Y = 60X + 1,500.", "Substitute X = 80 into the equation: Y = 60(80) + 1,500.", "Compute the total charge: Y = 4,800 + 1,500 = Br. 6,300."]}, {"id": 6, "section": "Developing Equations of a Line", "topic": "Special Formats (Parallel Lines)", "question": "Cost line A is given by the equation Y = 4X - 15. A second cost line B is parallel to line A and passes through the point (3, 20). What is the Y-intercept of line B?", "placeholder": "Enter Y-intercept", "answer_display": "8", "answer_type": "number", "expected": 8, "unit_hint": "Numeric value", "given": "Line A: Y = 4X - 15 (slope m = 4); Line B is parallel to Line A and passes through (3, 20)", "formula": "Parallel lines have equal slopes (m1 = m2); Y - Y1 = m(X - X1)", "steps": ["Because Line B is parallel to Line A, it has the same slope: m = 4.", "Use the slope-point form with m = 4 and (3, 20): Y - 20 = 4(X - 3).", "Simplify: Y - 20 = 4X - 12 -> Y = 4X + 8.", "The Y-intercept of Line B is 8."]}, {"id": 7, "section": "Linear Cost-Output Relationships", "topic": "Total Cost, Revenue & Profit", "question": "A bakery has a monthly fixed cost of Br. 12,000, a unit variable cost of Br. 25 per cake, and sells each cake for Br. 45. Calculate the bakery's total monthly profit (in Br.) if it produces and sells 900 cakes.", "placeholder": "Enter profit in Br.", "answer_display": "Br. 6,000", "answer_type": "number", "expected": 6000, "unit_hint": "Birr (Br.)", "given": "TFC = Br. 12,000; VC = Br. 25/cake; P = Br. 45/cake; Q = 900 cakes", "formula": "TP = TR - TC = Q(P - VC) - TFC", "steps": ["Calculate Total Revenue: TR = P × Q = 45 × 900 = Br. 40,500.", "Calculate Total Cost: TC = VC × Q + TFC = 25(900) + 12,000 = 22,500 + 12,000 = Br. 34,500.", "Subtract Total Cost from Total Revenue: TP = 40,500 - 34,500 = Br. 6,000.", "(Alternative check: TP = 900(45 - 25) - 12,000 = 18,000 - 12,000 = Br. 6,000.)"]}, {"id": 8, "section": "Linear Cost-Output Relationships", "topic": "Average Total Cost (ATC)", "question": "A leather workshop incurs a total fixed cost of Br. 18,000 and a unit variable cost of Br. 90 per bag. What is the Average Total Cost (ATC) per bag (in Br.) when 600 bags are produced?", "placeholder": "Enter ATC in Br.", "answer_display": "Br. 120", "answer_type": "number", "expected": 120, "unit_hint": "Birr per bag", "given": "TFC = Br. 18,000; VC (AVC) = Br. 90/bag; Q = 600 bags", "formula": "ATC = TC / Q = AVC + (TFC / Q)", "steps": ["Find Total Variable Cost: TVC = 90 × 600 = Br. 54,000.", "Find Total Cost: TC = TVC + TFC = 54,000 + 18,000 = Br. 72,000.", "Divide Total Cost by Quantity: ATC = 72,000 / 600 = Br. 120 per bag.", "(Alternative check: AFC = 18,000 / 600 = 30, so ATC = AVC + AFC = 90 + 30 = Br. 120.)"]}, {"id": 9, "section": "Linear Cost-Output Relationships", "topic": "Profit Function Formulation", "question": "A soap manufacturer sells each bar for Br. 32. Its unit variable cost is Br. 20 and its total fixed cost is Br. 9,600. Write the Profit function in terms of quantity Q (use TP for total profit and Q for quantity).", "placeholder": "e.g. TP = 10Q - 5000", "answer_display": "TP = 12Q - 9,600", "answer_type": "equation_tpq", "expected": {"m": 12, "b": -9600}, "unit_hint": "Profit equation in TP and Q", "given": "Selling Price (P) = Br. 32; Unit Variable Cost (VC) = Br. 20; Fixed Cost (FC) = Br. 9,600", "formula": "TP = TR - TC = Q(P - VC) - FC", "steps": ["Write Total Revenue: TR = 32Q.", "Write Total Cost: TC = 20Q + 9,600.", "Subtract TC from TR: TP = 32Q - (20Q + 9,600).", "Simplify: TP = 12Q - 9,600."]}, {"id": 10, "section": "Manufacturing Break-Even Analysis", "topic": "Break-Even Quantity (Qe)", "question": "A furniture maker has a total fixed cost of Br. 24,000, a unit variable cost of Br. 140, and sells each chair for Br. 220. How many chairs must be produced and sold to break even?", "placeholder": "Enter number of chairs", "answer_display": "300 units", "answer_type": "number", "expected": 300, "unit_hint": "Units (chairs)", "given": "FC = Br. 24,000; VC = Br. 140/chair; P = Br. 220/chair", "formula": "Qe = FC / (P - VC)", "steps": ["Compute the unit contribution margin: P - VC = 220 - 140 = Br. 80 per chair.", "Divide Fixed Cost by the unit contribution margin: Qe = 24,000 / 80.", "Solve: Qe = 300 chairs.", "At 300 chairs, TR = TC = Br. 66,000 (zero profit, zero loss)."]}, {"id": 11, "section": "Manufacturing Break-Even Analysis", "topic": "Break-Even Sales Volume", "question": "A textile factory has a fixed cost of Br. 45,000, a unit variable cost of Br. 65, and sells each shirt for Br. 95. What is the factory's break-even sales volume in Birr?", "placeholder": "Enter break-even sales in Br.", "answer_display": "Br. 142,500", "answer_type": "number", "expected": 142500, "unit_hint": "Birr (Br.)", "given": "FC = Br. 45,000; VC = Br. 65/shirt; P = Br. 95/shirt", "formula": "Qe = FC / (P - VC), then Break-Even Sales Volume = Qe × P", "steps": ["Compute the unit contribution margin: P - VC = 95 - 65 = Br. 30 per shirt.", "Find Break-Even Quantity: Qe = 45,000 / 30 = 1,500 shirts.", "Multiply Break-Even Quantity by Selling Price: 1,500 × 95 = Br. 142,500."]}, {"id": 12, "section": "Manufacturing Break-Even Analysis", "topic": "Ceteris Paribus: Fixed Cost Change", "question": "A shoe manufacturer has a fixed cost of Br. 30,000, unit variable cost of Br. 110, and selling price of Br. 160. If fixed cost decreases by Br. 6,000 (ceteris paribus), what is the new break-even quantity?", "placeholder": "Enter new break-even units", "answer_display": "480 units", "answer_type": "number", "expected": 480, "unit_hint": "Units (pairs)", "given": "Old FC = Br. 30,000; Decrease = Br. 6,000; VC = Br. 110; P = Br. 160", "formula": "New Qe = New FC / (P - VC)", "steps": ["Calculate the new Fixed Cost: New FC = 30,000 - 6,000 = Br. 24,000.", "Keep P and VC constant (ceteris paribus): P - VC = 160 - 110 = Br. 50.", "Compute the new break-even quantity: Qe = 24,000 / 50 = 480 units.", "Notice that FC and Qe have a direct relationship: lowering FC lowers Qe (from 600 down to 480 units)."]}, {"id": 13, "section": "Manufacturing Break-Even Analysis", "topic": "Ceteris Paribus: Variable Cost Change", "question": "A bottling plant has a fixed cost of Br. 36,000, unit variable cost of Br. 14, and selling price of Br. 20. If unit variable cost increases by Br. 2 (ceteris paribus), what is the new break-even quantity?", "placeholder": "Enter new break-even units", "answer_display": "9,000 units", "answer_type": "number", "expected": 9000, "unit_hint": "Units (bottles)", "given": "FC = Br. 36,000; Old VC = Br. 14; Increase = Br. 2; P = Br. 20", "formula": "New Qe = FC / (P - New VC)", "steps": ["Calculate the new Unit Variable Cost: New VC = 14 + 2 = Br. 16.", "Compute the new unit contribution margin: P - New VC = 20 - 16 = Br. 4.", "Divide Fixed Cost by the new contribution margin: Qe = 36,000 / 4 = 9,000 units.", "Notice that VC and Qe have a direct relationship: rising VC raises Qe (from 6,000 up to 9,000 units)."]}, {"id": 14, "section": "Manufacturing Break-Even Analysis", "topic": "Target Profit Quantity", "question": "A garment company has a fixed cost of Br. 28,000, unit variable cost of Br. 85, and sells each jacket for Br. 125. How many jackets must it produce and sell to earn a target profit of Br. 16,000?", "placeholder": "Enter required units", "answer_display": "1,100 units", "answer_type": "number", "expected": 1100, "unit_hint": "Units (jackets)", "given": "FC = Br. 28,000; VC = Br. 85; P = Br. 125; Target Profit (Π) = Br. 16,000", "formula": "Q = (FC + Π) / (P - VC)", "steps": ["Add Fixed Cost and Target Profit: FC + Π = 28,000 + 16,000 = Br. 44,000.", "Find the unit contribution margin: P - VC = 125 - 85 = Br. 40.", "Divide to find the required quantity: Q = 44,000 / 40 = 1,100 units.", "Since there is a positive profit, Q (1,100) is greater than the break-even quantity (700)."]}, {"id": 15, "section": "Manufacturing Break-Even Analysis", "topic": "Target Loss Quantity", "question": "A metalworks plant has the cost function TC = 40,000 + 30Q and sells its output at Br. 50 per unit. If the plant expects a loss of Br. 10,000 this quarter, how many units is it producing and selling?", "placeholder": "Enter quantity in units", "answer_display": "1,500 units", "answer_type": "number", "expected": 1500, "unit_hint": "Units", "given": "FC = Br. 40,000; VC = Br. 30; P = Br. 50; Expected Loss = Br. 10,000 (Π = -10,000)", "formula": "Q = (FC - Loss) / (P - VC)", "steps": ["Subtract the expected loss from Fixed Cost: FC - Loss = 40,000 - 10,000 = Br. 30,000.", "Find the unit contribution margin: P - VC = 50 - 30 = Br. 20.", "Divide to find the quantity level: Q = 30,000 / 20 = 1,500 units.", "Because there is a loss, Q (1,500) is below the break-even quantity (2,000)."]}, {"id": 16, "section": "Merchandising & Retail Business", "topic": "Margin on Retail Price", "question": "A retail clothing shop purchases a coat for Br. 400 (variable cost) and sells it for Br. 500. What is the profit margin (markup expressed as a percentage of the retail selling price)?", "placeholder": "Enter percentage (e.g. 25%)", "answer_display": "20%", "answer_type": "percent", "expected": 20, "unit_hint": "Percentage (%)", "given": "Variable Cost = Br. 400; Retail Selling Price = Br. 500", "formula": "Markup = Selling Price - Variable Cost; Margin = (Markup / Selling Price) × 100%", "steps": ["Compute the Birr markup: Markup = 500 - 400 = Br. 100.", "Divide the markup by the retail selling price: 100 / 500 = 0.20.", "Convert to a percentage: 0.20 × 100% = 20%."]}, {"id": 17, "section": "Merchandising & Retail Business", "topic": "Retail Break-Even Revenue (Margin & Commission)", "question": "A retail business sells all goods at a 35% margin on retail price, pays a 5% sales commission as other variable selling expense, and has Br. 27,000 in fixed costs. Find its break-even revenue (in Br.).", "placeholder": "Enter break-even revenue in Br.", "answer_display": "Br. 90,000", "answer_type": "number", "expected": 90000, "unit_hint": "Birr (Br.)", "given": "Margin = 35%; Commission Expense = 5%; FC = Br. 27,000", "formula": "CGS = 100% - Margin; Total VC% (m) = CGS + Other VC%; BER = FC / (1 - m)", "steps": ["Find Cost of Goods Sold (CGS) as a percentage of sales: 100% - 35% = 65%.", "Add the 5% commission expense to get Total Variable Cost percentage: m = 65% + 5% = 70% = 0.70.", "Write the retail cost equation: Y = 0.70X + 27,000.", "Apply the break-even revenue formula: BER = 27,000 / (1 - 0.70) = 27,000 / 0.30 = Br. 90,000."]}, {"id": 18, "section": "Merchandising & Retail Business", "topic": "Retail Break-Even Revenue (From Estimates)", "question": "A boutique estimates next quarter's total sales at Br. 80,000, total variable costs at Br. 52,000, and total fixed costs at Br. 14,000. Calculate the boutique's break-even revenue (in Br.).", "placeholder": "Enter break-even revenue in Br.", "answer_display": "Br. 40,000", "answer_type": "number", "expected": 40000, "unit_hint": "Birr (Br.)", "given": "Estimated Sales (TR) = Br. 80,000; Estimated TVC = Br. 52,000; FC = Br. 14,000", "formula": "m = TVC / TR; BER = FC / (1 - m)", "steps": ["Compute the variable cost ratio (m): m = 52,000 / 80,000 = 0.65.", "Write the total cost equation in terms of sales revenue X: Y = 0.65X + 14,000.", "Compute 1 - m = 1 - 0.65 = 0.35.", "Divide Fixed Cost by (1 - m): BER = 14,000 / 0.35 = Br. 40,000."]}, {"id": 19, "section": "Merchandising & Retail Business", "topic": "Retail Target Profit Revenue", "question": "An electronics retailer has the total cost equation Y = 0.75X + 32,000, where X is sales revenue in Birr. What sales revenue (in Br.) is required to earn a target profit of Br. 18,000?", "placeholder": "Enter required revenue in Br.", "answer_display": "Br. 200,000", "answer_type": "number", "expected": 200000, "unit_hint": "Birr (Br.)", "given": "m = 0.75; FC = Br. 32,000; Target Profit (Π) = Br. 18,000", "formula": "X = (FC + Π) / (1 - m)", "steps": ["Add Fixed Cost and Target Profit: FC + Π = 32,000 + 18,000 = Br. 50,000.", "Compute the contribution margin ratio: 1 - m = 1 - 0.75 = 0.25.", "Divide to find required sales revenue: X = 50,000 / 0.25 = Br. 200,000."]}, {"id": 20, "section": "Merchandising & Retail Business", "topic": "Revenue-to-Quantity Equation Conversion", "question": "A single-product retailer has the revenue-based cost equation Y = 0.60X + 15,000. If the item sells for Br. 50 per unit, what is the unit variable cost (in Br.) when converted into a quantity-based cost equation (TC = VC·Q + FC)?", "placeholder": "Enter unit variable cost in Br.", "answer_display": "Br. 30", "answer_type": "number", "expected": 30, "unit_hint": "Birr per unit", "given": "Revenue cost coefficient (m) = 0.60; FC = Br. 15,000; Unit Selling Price (P) = Br. 50", "formula": "VC = m × P (since X = P × Q, so Y = m(PQ) + FC = (mP)Q + FC)", "steps": ["Recall that to convert a revenue-based cost equation to a quantity-based cost equation, multiply the coefficient of X by the unit selling price P.", "Compute unit variable cost: VC = 0.60 × 50 = Br. 30 per unit.", "The resulting quantity-based cost equation is TC = 30Q + 15,000."]}];
+
+    const SECTIONS = [
+      'All',
+      'Developing Equations of a Line',
+      'Linear Cost-Output Relationships',
+      'Manufacturing Break-Even Analysis',
+      'Merchandising & Retail Business'
+    ];
+
+    // Per-question state keyed by problem id
+    const state = {
+      activeSection: 'All',
+      focusMode: false,
+      focusIndex: 0,
+      darkMode: false,
+      items: {}
+    };
+
+    PROBLEMS.forEach(p => {
+      state.items[p.id] = {
+        input: '',
+        status: 'unchecked', // 'unchecked' | 'correct' | 'incorrect' | 'skipped'
+        revealed: false,
+        feedback: ''
+      };
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function parseLinearExpression(rawExpr, varChar) {
+      // Normalize unicode minus, commas inside numbers, spaces, multiplication dots
+      let expr = rawExpr
+        .replace(/[\u2212\u2013\u2014]/g, '-')
+        .replace(/,/g, '')
+        .replace(/\*/g, '')
+        .replace(/\s+/g, '')
+        .toLowerCase();
+
+      // Strip optional left-hand side up to '='
+      if (expr.includes('=')) {
+        const parts = expr.split('=');
+        if (parts.length !== 2) return null;
+        expr = parts[1];
+      }
+      if (!expr) return null;
+
+      // Tokenize signed terms like +18x, -9600, 3500, x, -x
+      const normalized = expr.replace(/-/g, '+-');
+      const rawTerms = normalized.split('+').filter(Boolean);
+      if (rawTerms.length === 0) return null;
+
+      let m = 0;
+      let b = 0;
+      const v = varChar.toLowerCase();
+
+      for (const term of rawTerms) {
+        if (term.endsWith(v)) {
+          const coeffStr = term.slice(0, -1);
+          if (coeffStr === '' || coeffStr === '+') {
+            m += 1;
+          } else if (coeffStr === '-') {
+            m -= 1;
+          } else {
+            const val = Number(coeffStr);
+            if (!Number.isFinite(val)) return null;
+            m += val;
+          }
+        } else {
+          const val = Number(term);
+          if (!Number.isFinite(val)) return null;
+          b += val;
+        }
+      }
+      return { m, b };
+    }
+
+    function parseNumericInput(raw) {
+      let cleaned = raw
+        .trim()
+        .replace(/[\u2212\u2013\u2014]/g, '-')
+        .replace(/,/g, '')
+        .replace(/\b(br\.?|birr|etb|usd|units?|chairs?|shirts?|jackets?|bags?|bottles?|pairs?|guests?|booklets?|cakes?|bars?|per\s+\w+|percent)\b/gi, '')
+        .replace(/[$%]/g, '')
+        .trim();
+      if (!cleaned) return null;
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function gradeAnswer(problem, rawInput) {
+      const trimmed = (rawInput || '').trim();
+      if (!trimmed) {
+        return {
+          status: 'skipped',
+          feedback: 'No answer entered — official answer and steps revealed below.'
+        };
+      }
+
+      if (problem.answer_type === 'number') {
+        const parsed = parseNumericInput(trimmed);
+        if (parsed !== null && Math.abs(parsed - problem.expected) <= 0.01) {
+          return {
+            status: 'correct',
+            feedback: 'Correct! Your answer matches ' + problem.answer_display + '.'
+          };
+        }
+        return {
+          status: 'incorrect',
+          feedback: 'Not quite. You entered "' + trimmed + '", but the correct answer is ' + problem.answer_display + '.'
+        };
+      }
+
+      if (problem.answer_type === 'percent') {
+        const parsed = parseNumericInput(trimmed);
+        const expected = problem.expected;
+        if (
+          parsed !== null &&
+          (Math.abs(parsed - expected) <= 0.01 || Math.abs(parsed - expected / 100) <= 0.0001)
+        ) {
+          return {
+            status: 'correct',
+            feedback: 'Correct! Your answer matches ' + problem.answer_display + '.'
+          };
+        }
+        return {
+          status: 'incorrect',
+          feedback: 'Not quite. You entered "' + trimmed + '", but the correct answer is ' + problem.answer_display + '.'
+        };
+      }
+
+      if (problem.answer_type === 'equation_yx' || problem.answer_type === 'equation_tpq') {
+        const varChar = problem.answer_type === 'equation_yx' ? 'x' : 'q';
+        const parsed = parseLinearExpression(trimmed, varChar);
+        if (
+          parsed &&
+          Math.abs(parsed.m - problem.expected.m) <= 0.01 &&
+          Math.abs(parsed.b - problem.expected.b) <= 0.01
+        ) {
+          return {
+            status: 'correct',
+            feedback: 'Correct! Your linear equation is algebraically equivalent to ' + problem.answer_display + '.'
+          };
+        }
+        return {
+          status: 'incorrect',
+          feedback: 'Not quite. You entered "' + trimmed + '", but the correct equation is ' + problem.answer_display + '.'
+        };
+      }
+
+      return { status: 'incorrect', feedback: 'Could not parse answer.' };
+    }
+
+    function getFilteredProblems() {
+      if (state.activeSection === 'All') return PROBLEMS;
+      return PROBLEMS.filter(p => p.section === state.activeSection);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('quiz-app-v1-business-math', JSON.stringify({
+          items: state.items,
+          focusMode: state.focusMode,
+          focusIndex: state.focusIndex,
+          activeSection: state.activeSection
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('quiz-app-v1-business-math');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.items) {
+            Object.keys(parsed.items).forEach(id => {
+              if (state.items[id]) {
+                state.items[id] = parsed.items[id];
+              }
+            });
+            if (parsed.activeSection) state.activeSection = parsed.activeSection;
+            if (typeof parsed.focusMode === 'boolean') state.focusMode = parsed.focusMode;
+            if (typeof parsed.focusIndex === 'number') state.focusIndex = parsed.focusIndex;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function updateScoreboard() {
+      let correct = 0;
+      let checked = 0;
+      PROBLEMS.forEach(p => {
+        const st = state.items[p.id].status;
+        if (st === 'correct') {
+          correct += 1;
+          checked += 1;
+        } else if (st === 'incorrect' || st === 'skipped') {
+          checked += 1;
+        }
+      });
+
+      const accuracy = checked > 0 ? Math.round((correct / checked) * 100) : 0;
+      const pct = Math.round((checked / PROBLEMS.length) * 100);
+
+      document.getElementById('score-display').textContent = correct + ' / ' + PROBLEMS.length;
+      document.getElementById('checked-display').textContent = checked + ' / ' + PROBLEMS.length;
+      document.getElementById('accuracy-display').textContent = accuracy + '%';
+      document.getElementById('progress-bar').style.width = pct + '%';
+
+      try {
+        localStorage.setItem('quiz_hub_progress_business-math-mid', JSON.stringify({
+          score: accuracy,
+          completed: checked === PROBLEMS.length,
+          updatedAt: Date.now()
+        }));
+      } catch (e) {}
+
+      // Topic breakdown
+      const breakdownEl = document.getElementById('topic-breakdown');
+      const topicHtml = SECTIONS.slice(1).map(sec => {
+        const list = PROBLEMS.filter(p => p.section === sec);
+        const secCorrect = list.filter(p => state.items[p.id].status === 'correct').length;
+        const secChecked = list.filter(p => state.items[p.id].status !== 'unchecked').length;
+        const secPct = list.length > 0 ? Math.round((secCorrect / list.length) * 100) : 0;
+        return `
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-800 dark:text-slate-200">${escapeHtml(sec)}</span>
+              <span class="text-teal-800 dark:text-teal-300">${secCorrect}/${list.length} correct (${secChecked} checked)</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300" style="width: ${secPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      breakdownEl.innerHTML = topicHtml;
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filter-bar');
+      bar.innerHTML = SECTIONS.map(sec => {
+        const count = sec === 'All' ? PROBLEMS.length : PROBLEMS.filter(p => p.section === sec).length;
+        const active = state.activeSection === sec;
+        const cls = active
+          ? 'bg-teal-800 text-white border-teal-800 dark:bg-teal-600 dark:border-teal-600'
+          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700';
+        return `<button type="button" data-section="${escapeHtml(sec)}" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors ${cls}">${escapeHtml(sec)} (${count})</button>`;
+      }).join('');
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'correct') {
+        return '<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Correct</span>';
+      }
+      if (status === 'incorrect') {
+        return '<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">Incorrect</span>';
+      }
+      if (status === 'skipped') {
+        return '<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Revealed</span>';
+      }
+      return '<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">Unchecked</span>';
+    }
+
+    function getInputBorderClass(status) {
+      if (status === 'correct') return 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30 focus:ring-emerald-500';
+      if (status === 'incorrect') return 'border-rose-500 bg-rose-50/50 dark:bg-rose-950/30 focus:ring-rose-500';
+      if (status === 'skipped') return 'border-amber-500 bg-amber-50/50 dark:bg-amber-950/30 focus:ring-amber-500';
+      return 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 focus:ring-teal-600';
+    }
+
+    function renderCardHtml(p) {
+      const item = state.items[p.id];
+      const stepsHtml = p.steps.map((st, idx) => `
+        <li class="flex gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-teal-800 dark:bg-teal-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
+          <span>${escapeHtml(st)}</span>
+        </li>
+      `).join('');
+
+      const feedbackClass =
+        item.status === 'correct'
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200'
+          : item.status === 'incorrect'
+          ? 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200'
+          : 'bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200';
+
+      return `
+        <article data-qid="${p.id}" class="quiz-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-md bg-teal-800 text-white dark:bg-teal-700">Problem ${p.id}</span>
+              <span class="text-xs font-semibold text-amber-800 dark:text-amber-400">${escapeHtml(p.topic)}</span>
+            </div>
+            ${getStatusBadge(item.status)}
+          </div>
+
+          <p class="text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed mb-4">
+            ${escapeHtml(p.question)}
+          </p>
+
+          <!-- Answer Box & Grade/Reveal Controls -->
+          <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+            <div class="flex-1 relative">
+              <label for="ans-input-${p.id}" class="sr-only">Your answer for Problem ${p.id}</label>
+              <input
+                id="ans-input-${p.id}"
+                data-qid="${p.id}"
+                type="text"
+                value="${escapeHtml(item.input)}"
+                placeholder="${escapeHtml(p.placeholder)}"
+                autocomplete="off"
+                class="answer-input w-full px-3.5 py-2.5 text-sm rounded-lg border-2 focus:outline-none focus:ring-2 transition-colors ${getInputBorderClass(item.status)}"
+              />
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-action="grade-reveal"
+                data-qid="${p.id}"
+                class="px-4 py-2.5 text-sm font-bold rounded-lg bg-teal-800 hover:bg-teal-900 dark:bg-teal-600 dark:hover:bg-teal-700 text-white transition-colors whitespace-nowrap shadow-sm"
+              >
+                ${item.status === 'unchecked' ? 'Grade &amp; Reveal' : 'Re-Check Answer'}
+              </button>
+              ${item.revealed ? `
+                <button
+                  type="button"
+                  data-action="toggle-steps"
+                  data-qid="${p.id}"
+                  class="px-3 py-2.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  Hide Steps
+                </button>
+              ` : ''}
+            </div>
+          </div>
+          <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Expected format: ${escapeHtml(p.unit_hint)}</p>
+
+          ${item.status !== 'unchecked' ? `
+            <div class="mt-3 px-3.5 py-2.5 rounded-lg border text-sm font-medium ${feedbackClass}">
+              ${escapeHtml(item.feedback)}
+            </div>
+          ` : ''}
+
+          <!-- Revealed Official Answer & Step-by-Step Solution -->
+          ${item.revealed ? `
+            <div class="step-panel mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-700">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">Step-by-Step Solution</span>
+                <span class="px-2.5 py-1 text-xs font-extrabold rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">
+                  Answer Key: ${escapeHtml(p.answer_display)}
+                </span>
+              </div>
+              <div class="space-y-1.5 mb-3 text-sm">
+                <p class="text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Given:</strong> ${escapeHtml(p.given)}</p>
+                <p class="text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Formula:</strong> <span class="math-pill px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">${escapeHtml(p.formula)}</span></p>
+              </div>
+              <ol class="space-y-2">
+                ${stepsHtml}
+              </ol>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const focusNav = document.getElementById('focus-nav');
+      const list = getFilteredProblems();
+
+      if (state.focusIndex >= list.length) {
+        state.focusIndex = Math.max(0, list.length - 1);
+      }
+
+      if (state.focusMode && list.length > 0) {
+        focusNav.classList.remove('hidden');
+        document.getElementById('focus-counter').textContent = 'Question ' + (state.focusIndex + 1) + ' of ' + list.length + ' (Problem #' + list[state.focusIndex].id + ')';
+        document.getElementById('prev-q-btn').disabled = state.focusIndex === 0;
+        document.getElementById('next-q-btn').disabled = state.focusIndex >= list.length - 1;
+        container.innerHTML = renderCardHtml(list[state.focusIndex]);
+      } else {
+        focusNav.classList.add('hidden');
+        container.innerHTML = list.map(renderCardHtml).join('');
+      }
+
+      updateScoreboard();
+    }
+
+    function handleGradeAndReveal(qid) {
+      const problem = PROBLEMS.find(p => p.id === qid);
+      if (!problem) return;
+      const inputEl = document.getElementById('ans-input-' + qid);
+      if (inputEl) {
+        state.items[qid].input = inputEl.value;
+      }
+      const res = gradeAnswer(problem, state.items[qid].input);
+      state.items[qid].status = res.status;
+      state.items[qid].feedback = res.feedback;
+      state.items[qid].revealed = true;
+      saveState();
+      renderQuiz();
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      if (state.darkMode) {
+        root.classList.add('dark');
+        btn.textContent = 'Light Mode';
+      } else {
+        root.classList.remove('dark');
+        btn.textContent = 'Dark Mode';
+      }
+    }
+
+    // Event Delegation for Quiz Container
+    const quizContainer = document.getElementById('quiz-container');
+    quizContainer.addEventListener('input', e => {
+      const target = e.target;
+      if (target && target.classList.contains('answer-input')) {
+        const qid = Number(target.dataset.qid);
+        if (state.items[qid]) {
+          state.items[qid].input = target.value;
+          saveState();
+        }
+      }
+    });
+
+    quizContainer.addEventListener('keydown', e => {
+      const target = e.target;
+      if (target && target.classList.contains('answer-input') && e.key === 'Enter') {
+        e.preventDefault();
+        handleGradeAndReveal(Number(target.dataset.qid));
+      }
+    });
+
+    quizContainer.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const qid = Number(btn.dataset.qid);
+      const action = btn.dataset.action;
+      if (action === 'grade-reveal') {
+        handleGradeAndReveal(qid);
+      } else if (action === 'toggle-steps') {
+        state.items[qid].revealed = !state.items[qid].revealed;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    // Filter Bar Delegation
+    document.getElementById('filter-bar').addEventListener('click', e => {
+      const pill = e.target.closest('button.filter-pill');
+      if (!pill) return;
+      state.activeSection = pill.dataset.section;
+      state.focusIndex = 0;
+      saveState();
+      renderFilters();
+      renderQuiz();
+    });
+
+    // Top Controls
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      try {
+        localStorage.setItem('unit1_quiz_dark', state.darkMode ? '1' : '0');
+        localStorage.setItem('color-scheme', state.darkMode ? 'dark' : 'light');
+      } catch (err) {}
+    });
+
+    document.getElementById('view-mode-btn').addEventListener('click', () => {
+      state.focusMode = !state.focusMode;
+      document.getElementById('view-mode-btn').textContent = state.focusMode ? 'Show All 20' : 'Focus Mode';
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById('prev-q-btn').addEventListener('click', () => {
+      if (state.focusIndex > 0) {
+        state.focusIndex -= 1;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    document.getElementById('next-q-btn').addEventListener('click', () => {
+      const list = getFilteredProblems();
+      if (state.focusIndex < list.length - 1) {
+        state.focusIndex += 1;
+        saveState();
+        renderQuiz();
+      }
+    });
+
+    document.getElementById('grade-all-btn').addEventListener('click', () => {
+      PROBLEMS.forEach(p => {
+        const inputEl = document.getElementById('ans-input-' + p.id);
+        if (inputEl) {
+          state.items[p.id].input = inputEl.value;
+        }
+        const res = gradeAnswer(p, state.items[p.id].input);
+        state.items[p.id].status = res.status;
+        state.items[p.id].feedback = res.feedback;
+        state.items[p.id].revealed = true;
+      });
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById('reset-all-btn').addEventListener('click', () => {
+      document.getElementById('reset-confirm-bar').classList.remove('hidden');
+    });
+
+    document.getElementById('confirm-reset-no').addEventListener('click', () => {
+      document.getElementById('reset-confirm-bar').classList.add('hidden');
+    });
+
+    document.getElementById('confirm-reset-yes').addEventListener('click', () => {
+      PROBLEMS.forEach(p => {
+        state.items[p.id] = {
+          input: '',
+          status: 'unchecked',
+          revealed: false,
+          feedback: ''
+        };
+      });
+      try {
+        localStorage.removeItem('quiz_hub_progress_business-math-mid');
+        localStorage.removeItem('quiz-app-v1-business-math');
+      } catch (e) {}
+      document.getElementById('reset-confirm-bar').classList.add('hidden');
+      saveState();
+      renderQuiz();
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      try {
+        navigator.serviceWorker.register('../../sw.js').then(function () {
+          if (typeof caches !== 'undefined') {
+            caches.open('quiz-hub-v1').then(function (cache) {
+              cache.add(location.href).catch(function () {});
+            }).catch(function () {});
+          }
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    // Init
+    try {
+      var hubScheme = localStorage.getItem('color-scheme');
+      if (hubScheme === 'dark' || (hubScheme !== 'light' && localStorage.getItem('unit1_quiz_dark') === '1') || (hubScheme !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        state.darkMode = true;
+      }
+    } catch (err) {}
+    applyTheme();
+    loadState();
+    renderFilters();
+    renderQuiz();
+  </script>
+</body>
+</html>
