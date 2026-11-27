@@ -1,703 +1,2501 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit 1: Linear Equations — Interactive Business Math Quiz</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 Quiz · Linear Equations &amp; Break-Even</title>
+  <meta name="theme-color" content="#F2EFE6" id="meta-theme" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <script>
-    if (window.tailwind) {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif']
-            }
-          }
-        }
-      };
-    }
+    (function () {
+      try {
+        var saved = localStorage.getItem("unit1_quiz_theme_v1");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "midnight" : "paper");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
   </script>
   <style>
     :root {
-      --accent: #0f4c5c;
-      --accent-hover: #0b3a47;
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius: 12px;
+      --radius-sm: 9px;
+      --t: 170ms cubic-bezier(.2, .7, .3, 1);
+      --max: 1240px;
     }
+
+    :root, :root[data-theme="paper"] {
+      color-scheme: light;
+      --bg: #f2efe6;
+      --bg-glow: rgba(176, 138, 62, .16);
+      --grid-dot: rgba(120, 100, 60, .10);
+      --surface: #fbf9f4;
+      --surface-2: #f2eee4;
+      --surface-3: #e8e2d4;
+      --border: #dcd5c6;
+      --border-strong: #b9af9b;
+      --text: #231f18;
+      --muted: #5e5749;
+      --subtle: #857c6b;
+      --accent: #8a5a12;
+      --accent-hover: #6e4708;
+      --accent-contrast: #fffdf6;
+      --accent-soft: #f7ead0;
+      --accent-line: #dcc08c;
+      --success: #1c6b45;
+      --success-soft: #e4f3e9;
+      --success-border: #a8d3b8;
+      --danger: #a32b22;
+      --danger-soft: #fbeae7;
+      --danger-border: #ebb6ae;
+      --warn: #8a5a12;
+      --warn-soft: #fbf0d6;
+      --warn-border: #e4c68c;
+      --ring: #8a5a12;
+      --shadow-sm: 0 1px 2px rgba(52, 42, 20, .06);
+      --shadow: 0 1px 2px rgba(52, 42, 20, .05), 0 14px 34px -22px rgba(52, 42, 20, .35);
+      --chart-tr: #1f5fa8;
+      --chart-tc: #b23a2e;
+      --chart-tfc: #8a8272;
+      --chart-grid: #e2dbcb;
+      --chart-axis: #a79c88;
+      --loss-fill: rgba(178, 58, 46, .10);
+      --profit-fill: rgba(28, 107, 69, .10);
+      --loss-text: #8f2c22;
+      --profit-text: #175c3a;
+      --chart-4: #7c5a9e;
+    }
+
+    :root[data-theme="midnight"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --bg-glow: rgba(84, 124, 214, .14);
+      --grid-dot: rgba(255, 255, 255, .035);
+      --surface: #121a2b;
+      --surface-2: #182238;
+      --surface-3: #1f2c46;
+      --border: #26334c;
+      --border-strong: #3c4c6b;
+      --text: #edf2fb;
+      --muted: #a6b3c9;
+      --subtle: #7c8aa4;
+      --accent: #e7b75b;
+      --accent-hover: #f2c877;
+      --accent-contrast: #241806;
+      --accent-soft: #2a2418;
+      --accent-line: #4e3f1d;
+      --success: #5fd3a0;
+      --success-soft: #0f2a20;
+      --success-border: #1e5541;
+      --danger: #ff9b91;
+      --danger-soft: #2c1614;
+      --danger-border: #5e2a25;
+      --warn: #e7b75b;
+      --warn-soft: #2a2418;
+      --warn-border: #4e3f1d;
+      --ring: #e7b75b;
+      --shadow-sm: 0 1px 0 rgba(255, 255, 255, .03);
+      --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px -24px #000;
+      --chart-tr: #6fa8ff;
+      --chart-tc: #ff8f84;
+      --chart-tfc: #8fa0bc;
+      --chart-grid: #23304a;
+      --chart-axis: #5a6b88;
+      --loss-fill: rgba(255, 143, 132, .10);
+      --profit-fill: rgba(95, 211, 160, .10);
+      --loss-text: #ffa9a0;
+      --profit-text: #7fe0b8;
+      --chart-4: #b79cff;
+    }
+
+    :root[data-theme="obsidian"] {
+      color-scheme: dark;
+      --bg: #070809;
+      --bg-glow: rgba(125, 211, 192, .08);
+      --grid-dot: rgba(255, 255, 255, .03);
+      --surface: #0e1013;
+      --surface-2: #15181d;
+      --surface-3: #1c2027;
+      --border: #24282f;
+      --border-strong: #3a404a;
+      --text: #f3f5f8;
+      --muted: #a7afbc;
+      --subtle: #7b8492;
+      --accent: #7dd3c0;
+      --accent-hover: #98e2d1;
+      --accent-contrast: #052420;
+      --accent-soft: #102a26;
+      --accent-line: #1e4b44;
+      --success: #6ee7b7;
+      --success-soft: #0c2a20;
+      --success-border: #1d5a44;
+      --danger: #fca5a5;
+      --danger-soft: #2e1517;
+      --danger-border: #5f2a2d;
+      --warn: #7dd3c0;
+      --warn-soft: #102a26;
+      --warn-border: #1e4b44;
+      --ring: #7dd3c0;
+      --shadow-sm: 0 1px 0 rgba(255, 255, 255, .03);
+      --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px -24px #000;
+      --chart-tr: #7dd3c0;
+      --chart-tc: #fca5a5;
+      --chart-tfc: #7b8492;
+      --chart-grid: #1e222a;
+      --chart-axis: #4b5563;
+      --loss-fill: rgba(252, 165, 165, .09);
+      --profit-fill: rgba(110, 231, 183, .09);
+      --loss-text: #fca5a5;
+      --profit-text: #8cf0c6;
+      --chart-4: #b9a6ff;
+    }
+
+    :root[data-theme="dusk"] {
+      color-scheme: dark;
+      --bg: #140f11;
+      --bg-glow: rgba(233, 160, 107, .10);
+      --grid-dot: rgba(255, 255, 255, .03);
+      --surface: #1c1518;
+      --surface-2: #241c20;
+      --surface-3: #2c2328;
+      --border: #352a2f;
+      --border-strong: #4e3f45;
+      --text: #f7eff1;
+      --muted: #c0aeb4;
+      --subtle: #93808a;
+      --accent: #f0a97c;
+      --accent-hover: #f6bd97;
+      --accent-contrast: #2b1406;
+      --accent-soft: #33231a;
+      --accent-line: #543725;
+      --success: #86d9a8;
+      --success-soft: #13291d;
+      --success-border: #26523a;
+      --danger: #f08a8a;
+      --danger-soft: #2e1718;
+      --danger-border: #5e2c2e;
+      --warn: #f0a97c;
+      --warn-soft: #33231a;
+      --warn-border: #543725;
+      --ring: #f0a97c;
+      --shadow-sm: 0 1px 0 rgba(255, 255, 255, .03);
+      --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px -24px #000;
+      --chart-tr: #8fb6f0;
+      --chart-tc: #f0907f;
+      --chart-tfc: #b29a96;
+      --chart-grid: #302529;
+      --chart-axis: #6b565c;
+      --loss-fill: rgba(240, 144, 127, .10);
+      --profit-fill: rgba(134, 217, 168, .10);
+      --loss-text: #f3a79b;
+      --profit-text: #9ce3b9;
+      --chart-4: #d6a3c0;
+    }
+
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(70rem 34rem at 12% -12%, var(--bg-glow), transparent 62%),
+        radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: auto, 24px 24px;
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    .step-panel {
-      transition: all 0.2s ease;
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    ::selection { background: var(--accent); color: var(--accent-contrast); }
+
+    :focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+      border-radius: 4px;
     }
-    .math-pill {
-      font-family: 'DejaVu Sans', 'Liberation Sans', ui-monospace, SFMono-Regular, monospace;
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      z-index: 100;
+      padding: .55rem .9rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 600;
+      font-size: .85rem;
+      text-decoration: none;
+      transition: top var(--t);
+    }
+    .skip-link:focus { top: .75rem; }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    @supports (backdrop-filter: blur(8px)) {
+      .topbar {
+        background: color-mix(in srgb, var(--bg) 84%, transparent);
+        backdrop-filter: blur(14px) saturate(1.1);
+      }
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: .8rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--accent);
+    }
+    .brand-mark svg { width: 22px; height: 22px; }
+
+    .brand-text { min-width: 0; }
+    .eyebrow {
+      margin: 0 0 .1rem;
+      font-size: .67rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .45rem;
+    }
+
+    .divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 .15rem;
+    }
+
+    .theme-switch, .segmented {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .theme-option {
+      display: inline-flex;
+      align-items: center;
+      gap: .38rem;
+      min-height: 30px;
+      padding: .3rem .55rem;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--t), color var(--t), box-shadow var(--t);
+    }
+    .theme-option:hover { color: var(--text); background: var(--surface-3); }
+    .theme-option[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-dot {
+      width: 11px;
+      height: 11px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--dot);
+      border: 1px solid rgba(128, 128, 128, .65);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+    }
+
+    .seg-btn {
+      min-height: 30px;
+      padding: .3rem .68rem;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--t), color var(--t), box-shadow var(--t);
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      min-height: 40px;
+      padding: 0 .85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: .85rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--t), border-color var(--t), color var(--t), transform var(--t), box-shadow var(--t);
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border-strong); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    .btn-quiet:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+
+    .btn-danger { color: var(--danger); }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .icon-btn { width: 40px; padding: 0; }
+
+    .btn-sm {
+      min-height: 30px;
+      padding: 0 .6rem;
+      font-size: .76rem;
+      border-radius: 8px;
+    }
+
+    /* ---------- Shell / HUD ---------- */
+    .shell {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.1rem 1.25rem 0;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hud-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .5rem;
+    }
+    .hud-label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hud-value {
+      font-family: var(--font-mono);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+    .track-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+      transition: width .45s cubic-bezier(.2, .7, .3, 1);
+    }
+
+    .hud-side {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+    .hud-stat { display: grid; gap: .1rem; }
+    .hud-stat-label {
+      font-size: .63rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+    .hud-stat-value {
+      font-family: var(--font-mono);
+      font-size: .9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ---------- Filters ---------- */
+    .filters {
+      display: flex;
+      gap: .4rem;
+      margin-top: .9rem;
+      padding: .15rem 0 .35rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .filters::-webkit-scrollbar { height: 6px; }
+    .filters::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 .8rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--t), border-color var(--t), color var(--t);
+    }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    /* ---------- Layout ---------- */
+    .layout {
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+      margin-top: 1.1rem;
+    }
+    .layout > * { min-width: 0; }
+
+    /* ---------- Navigator ---------- */
+    .navigator {
+      position: sticky;
+      top: 5.4rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: .75rem;
+    }
+    .nav-title {
+      margin: 0;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .375rem;
+    }
+
+    .q-nav-btn {
+      position: relative;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--t), border-color var(--t), color var(--t), box-shadow var(--t);
+    }
+    .q-nav-btn:hover {
+      background: var(--surface-3);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .q-nav-btn[aria-current="step"] {
+      color: var(--text);
+      border-color: transparent;
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+    }
+
+    .q-nav-btn.status-answered {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+      color: var(--accent);
+    }
+    .q-nav-btn.status-correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+    .q-nav-btn.status-partial {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+    .q-nav-btn.status-incorrect {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .legend {
+      margin: .9rem 0 0;
+      padding: .8rem 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .45rem;
+      font-size: .71rem;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: .4rem; }
+    .swatch {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 auto;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+    }
+    .swatch-correct { background: var(--success); border-color: transparent; }
+    .swatch-partial { background: var(--warn); border-color: transparent; }
+    .swatch-incorrect { background: var(--danger); border-color: transparent; }
+    .swatch-answered { background: var(--accent); border-color: transparent; }
+
+    /* ---------- Stage / question ---------- */
+    .stage {
+      min-height: 440px;
+      padding: clamp(1.1rem, 2.4vw, 1.9rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      animation: rise .35s cubic-bezier(.2, .7, .3, 1);
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .45rem .6rem;
+      margin-bottom: .65rem;
+    }
+
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: .22rem .6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--accent);
+      font-size: .69rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .q-number {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-status {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .18rem .55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 600;
+    }
+    .q-status.correct { color: var(--success); background: var(--success-soft); border-color: var(--success-border); }
+    .q-status.partial { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-border); }
+    .q-status.incorrect { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+
+    .q-title {
+      margin: 0 0 .6rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      scroll-margin-top: 6rem;
+      outline: none;
+    }
+
+    .q-prompt {
+      margin: 0 0 1.25rem;
+      padding: .9rem 1.05rem;
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text);
+      font-size: .93rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- Items ---------- */
+    .item {
+      padding: 1rem 1.05rem;
+      margin-bottom: .7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: background var(--t), border-color var(--t), box-shadow var(--t);
+    }
+    .item.is-correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      box-shadow: inset 3px 0 0 var(--success);
+    }
+    .item.is-incorrect {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      box-shadow: inset 3px 0 0 var(--danger);
+    }
+
+    .item-label {
+      display: block;
+      margin: 0 0 .65rem;
+      font-size: .92rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .field {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: 0 .75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      transition: border-color var(--t), box-shadow var(--t), background var(--t);
+    }
+    .field:focus-within {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field-input {
+      width: 10.5rem;
+      max-width: 100%;
+      padding: .55rem 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: .95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field-input::placeholder { color: var(--subtle); font-family: var(--font-sans); font-size: .82rem; }
+    .affix {
+      flex: 0 0 auto;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .choices { display: grid; gap: .45rem; }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      min-height: 44px;
+      padding: .62rem .8rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: .89rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background var(--t), border-color var(--t), box-shadow var(--t);
+    }
+    .choice:hover {
+      background: var(--surface-3);
+      border-color: var(--border-strong);
+    }
+    .choice:has(input:focus-visible) {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+    .choice:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .choice input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .control {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin-top: .12rem;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 5px;
+      transition: background var(--t), border-color var(--t);
+    }
+    .choice[data-type="radio"] .control { border-radius: 50%; }
+
+    .control::after {
+      content: "";
+      width: 5px;
+      height: 9px;
+      margin-top: -2px;
+      border-right: 2px solid var(--accent-contrast);
+      border-bottom: 2px solid var(--accent-contrast);
+      transform: rotate(45deg) scale(0);
+      transition: transform var(--t);
+    }
+    .choice[data-type="radio"] .control::after {
+      width: 8px;
+      height: 8px;
+      margin: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--accent-contrast);
+      transform: scale(0);
+    }
+    .choice:has(input:checked) .control {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .choice:has(input:checked) .control::after { transform: rotate(45deg) scale(1); }
+    .choice[data-type="radio"]:has(input:checked) .control::after { transform: scale(1); }
+
+    .choice-text { flex: 1; }
+
+    .item-feedback {
+      display: flex;
+      align-items: flex-start;
+      gap: .45rem;
+      margin-top: .7rem;
+      font-size: .81rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .item-feedback svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: .08rem; }
+    .item-feedback.correct { color: var(--success); }
+    .item-feedback.incorrect { color: var(--danger); }
+    .item-feedback strong {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    /* ---------- Actions ---------- */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+    .actions-group { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+    /* ---------- Drawers ---------- */
+    .drawer {
+      margin-top: 1rem;
+      padding: .9rem 1rem;
+      border-radius: var(--radius);
+      font-size: .87rem;
+      line-height: 1.65;
+    }
+    .drawer-hint {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--text);
+    }
+    .drawer-hint strong { color: var(--accent); }
+    .drawer-solution {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .drawer-solution h3 {
+      margin: 0 0 .55rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .drawer-solution ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: .4rem;
+    }
+    .drawer-solution li::marker { color: var(--accent); font-weight: 700; }
+
+
+    /* ---------- Chart ---------- */
+    .chart-box {
+      margin-bottom: 1.1rem;
+      padding: 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+      margin-bottom: .55rem;
+    }
+    .chart-title {
+      margin: 0;
+      font-size: .69rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      font-size: .71rem;
+      color: var(--muted);
+    }
+    .legend-chip { display: inline-flex; align-items: center; gap: .35rem; }
+    .legend-chip i {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--c, var(--accent));
+    }
+
+    .chart-svg { display: block; width: 100%; height: auto; }
+
+    .chart-svg .chart-grid { stroke: var(--chart-grid); stroke-width: 1; }
+    .chart-svg .chart-tick {
+      fill: var(--subtle);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-svg .chart-axis { stroke: var(--chart-axis); stroke-width: 1.25; }
+    .chart-svg .chart-axis-title {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .chart-svg .line-tr { fill: none; stroke: var(--chart-tr); stroke-width: 2.5; stroke-linecap: round; }
+    .chart-svg .line-tc { fill: none; stroke: var(--chart-tc); stroke-width: 2.5; stroke-linecap: round; }
+    .chart-svg .line-tfc { fill: none; stroke: var(--chart-tfc); stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; }
+    .chart-svg .line-label {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .chart-svg .line-label.tr { fill: var(--chart-tr); }
+    .chart-svg .line-label.tc { fill: var(--chart-tc); }
+    .chart-svg .line-label.tfc { fill: var(--chart-tfc); }
+
+    .chart-svg .loss-region { fill: var(--loss-fill); }
+    .chart-svg .profit-region { fill: var(--profit-fill); }
+    .chart-svg .region-label {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .chart-svg .region-label.loss { fill: var(--loss-text); }
+    .chart-svg .region-label.profit { fill: var(--profit-text); }
+
+    .chart-svg .bep-guide { stroke: var(--chart-axis); stroke-width: 1; stroke-dasharray: 4 4; }
+    .chart-svg .bep-dot { fill: var(--text); stroke: var(--surface-2); stroke-width: 2; }
+    .chart-svg .bep-label {
+      fill: var(--text);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .chart-svg .marker {
+      stroke: var(--text);
+      stroke-opacity: .35;
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .chart-svg .dot-tr { fill: var(--chart-tr); stroke: var(--surface-2); stroke-width: 1.5; }
+    .chart-svg .dot-tc { fill: var(--chart-tc); stroke: var(--surface-2); stroke-width: 1.5; }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-top: .65rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .slider-row label { font-weight: 600; white-space: nowrap; }
+    .slider {
+      flex: 1 1 140px;
+      min-width: 100px;
+      height: 24px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .slider-out {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: .78rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .readout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .6rem;
+    }
+    .readout-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .35rem;
+      padding: .28rem .55rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .72rem;
+    }
+    .readout-item > span { color: var(--muted); }
+    .readout-item strong {
+      font-family: var(--font-mono);
+      font-size: .77rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .readout-item.is-profit strong { color: var(--success); }
+    .readout-item.is-loss strong { color: var(--danger); }
+
+    /* ---------- Summary ---------- */
+    .summary-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-score { display: flex; align-items: baseline; gap: .45rem; }
+    .summary-score .big {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 6vw, 3.2rem);
+      font-weight: 600;
+      line-height: .9;
+      letter-spacing: -.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-score .of {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-score .pct {
+      padding: .15rem .5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      font-weight: 600;
+    }
+    .summary-note {
+      max-width: 46ch;
+      margin: 0;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .summary-back { margin-left: auto; }
+
+    .part-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: .75rem;
+      margin-bottom: 1.25rem;
+    }
+    .part-card {
+      padding: .85rem .9rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      --pc: var(--accent);
+    }
+    .part-card[data-part="A"] { --pc: var(--chart-4); }
+    .part-card[data-part="B"] { --pc: var(--chart-tr); }
+    .part-card[data-part="C"] { --pc: var(--success); }
+    .part-card[data-part="D"] { --pc: var(--accent); }
+    .part-card h3 {
+      margin: 0;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .part-score {
+      margin: .3rem 0 .5rem;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+    .mini-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: var(--pc);
+      transition: width .4s cubic-bezier(.2, .7, .3, 1);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .summary-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: .84rem;
+    }
+    .summary-table th {
+      padding: .6rem .8rem;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .summary-table td {
+      padding: .55rem .8rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .summary-table tr:last-child td { border-bottom: 0; }
+    .summary-table tbody tr:hover { background: var(--surface-2); }
+    .summary-table .num {
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .18rem .5rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .status-chip.correct { color: var(--success); background: var(--success-soft); border-color: var(--success-border); }
+    .status-chip.partial { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-border); }
+    .status-chip.incorrect { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+    .status-chip.answered { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
+
+    .notice {
+      margin: 1rem 0;
+      padding: 1rem 1.1rem;
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-foot {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: .25rem 1.25rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+      color: var(--subtle);
+      font-size: .72rem;
+    }
+    .site-foot .kbd {
+      display: inline-block;
+      min-width: 1.3em;
+      padding: .05rem .3rem;
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      text-align: center;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1040px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .navigator { position: static; padding: .8rem; }
+      .nav-head { margin-bottom: .5rem; }
+      .q-grid {
+        display: flex;
+        min-width: 0;
+        gap: .35rem;
+        overflow-x: auto;
+        padding: 4px 0 .3rem;
+        scrollbar-width: thin;
+      }
+      .q-nav-btn { flex: 0 0 44px; }
+      .legend { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .topbar { position: static; }
+    }
+
+    @media (max-width: 700px) {
+      .topbar-inner { padding: .7rem 1rem; }
+      .brand h1 { font-size: 1.02rem; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
+      .theme-label { display: none; }
+      .theme-option { padding: .35rem .45rem; }
+      .divider { display: none; }
+      .shell { padding: .9rem 1rem 0; }
+      .hud { grid-template-columns: 1fr; gap: .9rem; padding: .9rem 1rem; }
+      .hud-side { gap: 1.25rem; }
+      .stage { padding: 1rem; min-height: 360px; }
+      .actions { align-items: stretch; }
+      .actions-group { flex: 1 1 auto; }
+      .actions-group .btn { flex: 1 1 auto; }
+      .summary-table { min-width: 560px; }
+      .site-foot { padding: .25rem 1rem 1.5rem; }
+    }
+
+    @media (max-width: 520px) {
+      #btn-summary { width: 44px; padding: 0; }
+      #summary-btn-label { display: none; }
+    }
+
+    @media (max-width: 420px) {
+      .brand h1 { font-size: .94rem; }
+      .eyebrow { font-size: .6rem; }
+      .btn { min-height: 44px; }
+      .icon-btn { width: 44px; }
+      .seg-btn { min-height: 34px; }
+      .field-input { width: 8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
-  <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3">
-      <div class="mb-2">
-        <a href="../../index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors">
-          &larr; Back to Quiz Hub
-        </a>
-      </div>
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Mathematics for Management &bull; Unit 1</p>
-          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight">Linear Equations &amp; Business Applications Quiz</h1>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="theme-toggle-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle dark mode">
-            Dark Mode
-          </button>
-          <button id="view-mode-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-teal-700/30 dark:border-teal-400/30 bg-teal-50 dark:bg-teal-950/60 text-teal-900 dark:text-teal-200 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition-colors">
-            Focus Mode
-          </button>
+<body>
+  <a class="skip-link" href="#main-stage">Skip to question</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../../index.html" class="brand-back" title="Back to Quiz Hub" style="display:inline-flex;align-items:center;margin-right:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:0.875rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);">&larr; Hub</a>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M6.5 15.5 10.5 11l3 3 5-6" />
+            <circle cx="18.5" cy="8" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <p class="eyebrow">Unit 1 · Business Mathematics</p>
+          <h1>Linear Equations &amp; Break-Even</h1>
         </div>
       </div>
 
-      <!-- Score & Progress Bar -->
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <div class="flex flex-wrap items-center gap-2 sm:gap-4">
-          <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400">
-            Score: <strong id="score-display" class="text-base">0 / 20</strong>
-          </span>
-          <span class="text-slate-400 dark:text-slate-600">|</span>
-          <span class="text-slate-600 dark:text-slate-300">
-            Checked: <strong id="checked-display">0 / 20</strong>
-          </span>
-          <span class="text-slate-400 dark:text-slate-600 hidden sm:inline">|</span>
-          <span class="text-slate-600 dark:text-slate-300 hidden sm:inline">
-            Accuracy: <strong id="accuracy-display">0%</strong>
-          </span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="grade-all-btn" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-teal-800 hover:bg-teal-900 text-white transition-colors shadow-sm">
-            Grade &amp; Reveal All
+      <div class="topbar-controls">
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-option" data-theme-option="paper" aria-pressed="true" title="Paper (light)">
+            <span class="theme-dot" style="--dot:#f2efe6" aria-hidden="true"></span>
+            <span class="theme-label">Paper</span>
           </button>
-          <button id="reset-all-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            Reset
+          <button type="button" class="theme-option" data-theme-option="midnight" aria-pressed="false" title="Midnight (dark)">
+            <span class="theme-dot" style="--dot:#2f4f8f" aria-hidden="true"></span>
+            <span class="theme-label">Midnight</span>
+          </button>
+          <button type="button" class="theme-option" data-theme-option="obsidian" aria-pressed="false" title="Obsidian (dark)">
+            <span class="theme-dot" style="--dot:#0b0d10" aria-hidden="true"></span>
+            <span class="theme-label">Obsidian</span>
+          </button>
+          <button type="button" class="theme-option" data-theme-option="dusk" aria-pressed="false" title="Dusk (dark)">
+            <span class="theme-dot" style="--dot:#7a4a35" aria-hidden="true"></span>
+            <span class="theme-label">Dusk</span>
           </button>
         </div>
-      </div>
 
-      <!-- Progress Bar -->
-      <div class="mt-2.5 w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-        <div id="progress-bar" class="h-full bg-teal-700 dark:bg-teal-500 transition-all duration-300" style="width: 0%"></div>
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="segmented" role="group" aria-label="Quiz mode">
+          <button type="button" class="seg-btn" id="mode-study" aria-pressed="true">Study</button>
+          <button type="button" class="seg-btn" id="mode-exam" aria-pressed="false">Exam</button>
+        </div>
+
+        <button type="button" class="btn btn-quiet" id="btn-summary" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+          </svg>
+          <span id="summary-btn-label">Score summary</span>
+        </button>
+
+        <button type="button" class="btn icon-btn btn-danger" id="btn-reset" aria-label="Reset all answers" title="Reset all answers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7" />
+            <path d="M3 4v5h5" />
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6">
-    <!-- Reset Confirmation Banner (in-page, no confirm()) -->
-    <div id="reset-confirm-bar" class="hidden mb-5 p-4 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 flex flex-wrap items-center justify-between gap-3">
-      <p class="text-sm font-medium text-amber-900 dark:text-amber-200">Clear all typed answers, grades, and revealed solutions?</p>
-      <div class="flex items-center gap-2">
-        <button id="confirm-reset-yes" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-700 text-white">Yes, Reset Quiz</button>
-        <button id="confirm-reset-no" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">Cancel</button>
+  <main class="shell">
+    <section class="hud" aria-label="Quiz progress">
+      <div>
+        <div class="hud-head">
+          <span class="hud-label">Progress</span>
+          <span class="hud-value"><span id="progress-pct">0%</span> · <span id="stat-answered">0 / 25</span></span>
+        </div>
+        <div class="track" id="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" aria-label="Problems answered">
+          <div class="track-fill" id="progress-fill"></div>
+        </div>
       </div>
-    </div>
-
-    <!-- Instructions & Topic Filters -->
-    <section class="mb-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-      <p class="text-sm text-slate-600 dark:text-slate-300">
-        Type your answer directly inside each answer box and click <strong class="text-teal-800 dark:text-teal-300">Grade &amp; Reveal</strong> (or press <kbd class="px-1.5 py-0.5 text-xs rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Enter</kbd>). The quiz automatically checks numbers (with or without commas, <span class="font-medium">Br.</span>, or units), percentages, and linear equations, then reveals the step-by-step solution.
-      </p>
-      <div id="filter-bar" class="mt-3 flex flex-wrap gap-2"></div>
+      <div class="hud-side">
+        <div class="hud-stat">
+          <span class="hud-stat-label">Sub-parts correct</span>
+          <span class="hud-stat-value" id="stat-score">0 / 0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat-label">Mode</span>
+          <span class="hud-stat-value" id="stat-mode">Study</span>
+        </div>
+      </div>
     </section>
 
-    <!-- Focus Mode Navigator (hidden in All Questions mode) -->
-    <div id="focus-nav" class="hidden mb-4 flex items-center justify-between bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm">
-      <button id="prev-q-btn" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors">
-        &larr; Previous
-      </button>
-      <span id="focus-counter" class="text-sm font-bold text-slate-700 dark:text-slate-200">Question 1 of 20</span>
-      <button id="next-q-btn" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors">
-        Next &rarr;
-      </button>
+    <nav class="filters" aria-label="Filter problems by section">
+      <button type="button" class="filter-pill" data-part="ALL" aria-pressed="true">All parts · 25</button>
+      <button type="button" class="filter-pill" data-part="A" aria-pressed="false">A · Linear equations</button>
+      <button type="button" class="filter-pill" data-part="B" aria-pressed="false">B · Manufacturing</button>
+      <button type="button" class="filter-pill" data-part="C" aria-pressed="false">C · Retail</button>
+      <button type="button" class="filter-pill" data-part="D" aria-pressed="false">D · Decisions</button>
+    </nav>
+
+    <div class="layout">
+      <aside class="navigator" aria-label="Problem navigator">
+        <div class="nav-head">
+          <h2 class="nav-title">Problems</h2>
+          <span class="nav-count" id="nav-count">0 / 25</span>
+        </div>
+        <div class="q-grid" id="q-grid"></div>
+        <ul class="legend" aria-label="Status legend">
+          <li class="legend-item"><span class="swatch swatch-correct"></span>Correct</li>
+          <li class="legend-item"><span class="swatch swatch-partial"></span>Partial</li>
+          <li class="legend-item"><span class="swatch swatch-incorrect"></span>Incorrect</li>
+          <li class="legend-item"><span class="swatch swatch-answered"></span>Saved</li>
+        </ul>
+      </aside>
+
+      <section class="stage" id="main-stage"></section>
     </div>
-
-    <!-- Quiz Cards Container -->
-    <div id="quiz-container" class="space-y-5"></div>
-
-    <!-- Topic Breakdown Summary -->
-    <section id="summary-section" class="mt-8 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-      <h2 class="text-base font-bold text-slate-900 dark:text-white mb-3">Performance by Unit 1 Topic</h2>
-      <div id="topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-    </section>
   </main>
 
+  <footer class="site-foot">
+    <span>Ethiopian Birr (Br.) · Round quantities up to whole units where needed</span>
+    <span>Move between problems with <span class="kbd">←</span> <span class="kbd">→</span></span>
+  </footer>
+
+  <div class="sr-only" id="live-region" role="status" aria-live="polite"></div>
+
   <script>
-    const PROBLEMS = [{"id": 1, "section": "Developing Equations of a Line", "topic": "Slope-Intercept Form", "question": "A coffee roastery in Addis Ababa has a fixed monthly setup cost of Br. 3,500 and a variable cost of Br. 18 per kilogram of coffee roasted. Write the linear total cost equation in slope-intercept form (use Y for total cost and X for kilograms roasted).", "placeholder": "e.g. Y = 10X + 200", "answer_display": "Y = 18X + 3,500", "answer_type": "equation_yx", "expected": {"m": 18, "b": 3500}, "unit_hint": "Linear equation in Y and X", "given": "Fixed Cost (Y-intercept, b) = Br. 3,500; Variable Cost per kg (Slope, m) = Br. 18", "formula": "Y = mX + b", "steps": ["Identify the independent variable X (kilograms of coffee roasted) and dependent variable Y (total monthly cost).", "The variable cost per unit gives the slope: m = 18.", "The fixed setup cost gives the Y-intercept: b = 3,500.", "Substitute m = 18 and b = 3,500 into the slope-intercept form Y = mX + b to get Y = 18X + 3,500."]}, {"id": 2, "section": "Developing Equations of a Line", "topic": "Slope-Intercept Form (Application)", "question": "A sales representative earns a fixed weekly base salary of Br. 600 plus a 15% commission on total weekly sales. What is the representative's total weekly salary (in Br.) when weekly sales reach Br. 8,000?", "placeholder": "Enter amount in Br.", "answer_display": "Br. 1,800", "answer_type": "number", "expected": 1800, "unit_hint": "Birr (Br.)", "given": "Fixed salary (b) = Br. 600; Commission rate (m) = 15% = 0.15; Weekly sales (X) = Br. 8,000", "formula": "Y = mX + b", "steps": ["Formulate the weekly salary equation: Y = 0.15X + 600.", "Substitute weekly sales X = 8,000 into the equation: Y = 0.15(8,000) + 600.", "Compute the commission: 0.15 × 8,000 = Br. 1,200.", "Add the base salary: Y = 1,200 + 600 = Br. 1,800."]}, {"id": 3, "section": "Developing Equations of a Line", "topic": "Slope-Point Form", "question": "The relationship between total production cost (Y) and units produced (X) is linear. Total cost increases by Br. 12 for each additional unit made, and the total cost of producing 25 units is Br. 1,100. Find the fixed cost (in Br.).", "placeholder": "Enter fixed cost in Br.", "answer_display": "Br. 800", "answer_type": "number", "expected": 800, "unit_hint": "Birr (Br.)", "given": "Slope (m) = 12; Known point (X1, Y1) = (25, 1,100)", "formula": "Y - Y1 = m(X - X1)", "steps": ["Substitute m = 12 and (X1, Y1) = (25, 1,100) into the slope-point formula: Y - 1,100 = 12(X - 25).", "Expand the right-hand side: Y - 1,100 = 12X - 300.", "Solve for Y: Y = 12X - 300 + 1,100 = 12X + 800.", "The Y-intercept (constant term) represents the fixed cost: Br. 800."]}, {"id": 4, "section": "Developing Equations of a Line", "topic": "Two-Point Form (Slope)", "question": "A print shop charges Br. 1,900 for printing 150 booklets and Br. 3,400 for printing 400 booklets. Assuming a linear cost relationship, what is the variable cost per additional booklet (in Br.)?", "placeholder": "Enter cost per booklet in Br.", "answer_display": "Br. 6", "answer_type": "number", "expected": 6, "unit_hint": "Birr per booklet", "given": "Point 1 (X1, Y1) = (150, 1,900); Point 2 (X2, Y2) = (400, 3,400)", "formula": "m = (Y2 - Y1) / (X2 - X1)", "steps": ["Set (X1, Y1) = (150, 1,900) and (X2, Y2) = (400, 3,400).", "Compute the change in total cost: Y2 - Y1 = 3,400 - 1,900 = 1,500.", "Compute the change in quantity: X2 - X1 = 400 - 150 = 250.", "Divide to find the slope (cost per booklet): m = 1,500 / 250 = Br. 6."]}, {"id": 5, "section": "Developing Equations of a Line", "topic": "Two-Point Form (Prediction)", "question": "A catering service uses a linear pricing model. It charges Br. 4,500 for 50 guests and Br. 7,500 for 100 guests. How much (in Br.) will the service charge for 80 guests?", "placeholder": "Enter total charge in Br.", "answer_display": "Br. 6,300", "answer_type": "number", "expected": 6300, "unit_hint": "Birr (Br.)", "given": "Point 1 (X1, Y1) = (50, 4,500); Point 2 (X2, Y2) = (100, 7,500); Target X = 80 guests", "formula": "m = (Y2 - Y1) / (X2 - X1), then Y - Y1 = m(X - X1)", "steps": ["Find the slope (cost per guest): m = (7,500 - 4,500) / (100 - 50) = 3,000 / 50 = 60.", "Use the slope-point form with (50, 4,500): Y - 4,500 = 60(X - 50) -> Y = 60X - 3,000 + 4,500 -> Y = 60X + 1,500.", "Substitute X = 80 into the equation: Y = 60(80) + 1,500.", "Compute the total charge: Y = 4,800 + 1,500 = Br. 6,300."]}, {"id": 6, "section": "Developing Equations of a Line", "topic": "Special Formats (Parallel Lines)", "question": "Cost line A is given by the equation Y = 4X - 15. A second cost line B is parallel to line A and passes through the point (3, 20). What is the Y-intercept of line B?", "placeholder": "Enter Y-intercept", "answer_display": "8", "answer_type": "number", "expected": 8, "unit_hint": "Numeric value", "given": "Line A: Y = 4X - 15 (slope m = 4); Line B is parallel to Line A and passes through (3, 20)", "formula": "Parallel lines have equal slopes (m1 = m2); Y - Y1 = m(X - X1)", "steps": ["Because Line B is parallel to Line A, it has the same slope: m = 4.", "Use the slope-point form with m = 4 and (3, 20): Y - 20 = 4(X - 3).", "Simplify: Y - 20 = 4X - 12 -> Y = 4X + 8.", "The Y-intercept of Line B is 8."]}, {"id": 7, "section": "Linear Cost-Output Relationships", "topic": "Total Cost, Revenue & Profit", "question": "A bakery has a monthly fixed cost of Br. 12,000, a unit variable cost of Br. 25 per cake, and sells each cake for Br. 45. Calculate the bakery's total monthly profit (in Br.) if it produces and sells 900 cakes.", "placeholder": "Enter profit in Br.", "answer_display": "Br. 6,000", "answer_type": "number", "expected": 6000, "unit_hint": "Birr (Br.)", "given": "TFC = Br. 12,000; VC = Br. 25/cake; P = Br. 45/cake; Q = 900 cakes", "formula": "TP = TR - TC = Q(P - VC) - TFC", "steps": ["Calculate Total Revenue: TR = P × Q = 45 × 900 = Br. 40,500.", "Calculate Total Cost: TC = VC × Q + TFC = 25(900) + 12,000 = 22,500 + 12,000 = Br. 34,500.", "Subtract Total Cost from Total Revenue: TP = 40,500 - 34,500 = Br. 6,000.", "(Alternative check: TP = 900(45 - 25) - 12,000 = 18,000 - 12,000 = Br. 6,000.)"]}, {"id": 8, "section": "Linear Cost-Output Relationships", "topic": "Average Total Cost (ATC)", "question": "A leather workshop incurs a total fixed cost of Br. 18,000 and a unit variable cost of Br. 90 per bag. What is the Average Total Cost (ATC) per bag (in Br.) when 600 bags are produced?", "placeholder": "Enter ATC in Br.", "answer_display": "Br. 120", "answer_type": "number", "expected": 120, "unit_hint": "Birr per bag", "given": "TFC = Br. 18,000; VC (AVC) = Br. 90/bag; Q = 600 bags", "formula": "ATC = TC / Q = AVC + (TFC / Q)", "steps": ["Find Total Variable Cost: TVC = 90 × 600 = Br. 54,000.", "Find Total Cost: TC = TVC + TFC = 54,000 + 18,000 = Br. 72,000.", "Divide Total Cost by Quantity: ATC = 72,000 / 600 = Br. 120 per bag.", "(Alternative check: AFC = 18,000 / 600 = 30, so ATC = AVC + AFC = 90 + 30 = Br. 120.)"]}, {"id": 9, "section": "Linear Cost-Output Relationships", "topic": "Profit Function Formulation", "question": "A soap manufacturer sells each bar for Br. 32. Its unit variable cost is Br. 20 and its total fixed cost is Br. 9,600. Write the Profit function in terms of quantity Q (use TP for total profit and Q for quantity).", "placeholder": "e.g. TP = 10Q - 5000", "answer_display": "TP = 12Q - 9,600", "answer_type": "equation_tpq", "expected": {"m": 12, "b": -9600}, "unit_hint": "Profit equation in TP and Q", "given": "Selling Price (P) = Br. 32; Unit Variable Cost (VC) = Br. 20; Fixed Cost (FC) = Br. 9,600", "formula": "TP = TR - TC = Q(P - VC) - FC", "steps": ["Write Total Revenue: TR = 32Q.", "Write Total Cost: TC = 20Q + 9,600.", "Subtract TC from TR: TP = 32Q - (20Q + 9,600).", "Simplify: TP = 12Q - 9,600."]}, {"id": 10, "section": "Manufacturing Break-Even Analysis", "topic": "Break-Even Quantity (Qe)", "question": "A furniture maker has a total fixed cost of Br. 24,000, a unit variable cost of Br. 140, and sells each chair for Br. 220. How many chairs must be produced and sold to break even?", "placeholder": "Enter number of chairs", "answer_display": "300 units", "answer_type": "number", "expected": 300, "unit_hint": "Units (chairs)", "given": "FC = Br. 24,000; VC = Br. 140/chair; P = Br. 220/chair", "formula": "Qe = FC / (P - VC)", "steps": ["Compute the unit contribution margin: P - VC = 220 - 140 = Br. 80 per chair.", "Divide Fixed Cost by the unit contribution margin: Qe = 24,000 / 80.", "Solve: Qe = 300 chairs.", "At 300 chairs, TR = TC = Br. 66,000 (zero profit, zero loss)."]}, {"id": 11, "section": "Manufacturing Break-Even Analysis", "topic": "Break-Even Sales Volume", "question": "A textile factory has a fixed cost of Br. 45,000, a unit variable cost of Br. 65, and sells each shirt for Br. 95. What is the factory's break-even sales volume in Birr?", "placeholder": "Enter break-even sales in Br.", "answer_display": "Br. 142,500", "answer_type": "number", "expected": 142500, "unit_hint": "Birr (Br.)", "given": "FC = Br. 45,000; VC = Br. 65/shirt; P = Br. 95/shirt", "formula": "Qe = FC / (P - VC), then Break-Even Sales Volume = Qe × P", "steps": ["Compute the unit contribution margin: P - VC = 95 - 65 = Br. 30 per shirt.", "Find Break-Even Quantity: Qe = 45,000 / 30 = 1,500 shirts.", "Multiply Break-Even Quantity by Selling Price: 1,500 × 95 = Br. 142,500."]}, {"id": 12, "section": "Manufacturing Break-Even Analysis", "topic": "Ceteris Paribus: Fixed Cost Change", "question": "A shoe manufacturer has a fixed cost of Br. 30,000, unit variable cost of Br. 110, and selling price of Br. 160. If fixed cost decreases by Br. 6,000 (ceteris paribus), what is the new break-even quantity?", "placeholder": "Enter new break-even units", "answer_display": "480 units", "answer_type": "number", "expected": 480, "unit_hint": "Units (pairs)", "given": "Old FC = Br. 30,000; Decrease = Br. 6,000; VC = Br. 110; P = Br. 160", "formula": "New Qe = New FC / (P - VC)", "steps": ["Calculate the new Fixed Cost: New FC = 30,000 - 6,000 = Br. 24,000.", "Keep P and VC constant (ceteris paribus): P - VC = 160 - 110 = Br. 50.", "Compute the new break-even quantity: Qe = 24,000 / 50 = 480 units.", "Notice that FC and Qe have a direct relationship: lowering FC lowers Qe (from 600 down to 480 units)."]}, {"id": 13, "section": "Manufacturing Break-Even Analysis", "topic": "Ceteris Paribus: Variable Cost Change", "question": "A bottling plant has a fixed cost of Br. 36,000, unit variable cost of Br. 14, and selling price of Br. 20. If unit variable cost increases by Br. 2 (ceteris paribus), what is the new break-even quantity?", "placeholder": "Enter new break-even units", "answer_display": "9,000 units", "answer_type": "number", "expected": 9000, "unit_hint": "Units (bottles)", "given": "FC = Br. 36,000; Old VC = Br. 14; Increase = Br. 2; P = Br. 20", "formula": "New Qe = FC / (P - New VC)", "steps": ["Calculate the new Unit Variable Cost: New VC = 14 + 2 = Br. 16.", "Compute the new unit contribution margin: P - New VC = 20 - 16 = Br. 4.", "Divide Fixed Cost by the new contribution margin: Qe = 36,000 / 4 = 9,000 units.", "Notice that VC and Qe have a direct relationship: rising VC raises Qe (from 6,000 up to 9,000 units)."]}, {"id": 14, "section": "Manufacturing Break-Even Analysis", "topic": "Target Profit Quantity", "question": "A garment company has a fixed cost of Br. 28,000, unit variable cost of Br. 85, and sells each jacket for Br. 125. How many jackets must it produce and sell to earn a target profit of Br. 16,000?", "placeholder": "Enter required units", "answer_display": "1,100 units", "answer_type": "number", "expected": 1100, "unit_hint": "Units (jackets)", "given": "FC = Br. 28,000; VC = Br. 85; P = Br. 125; Target Profit (Π) = Br. 16,000", "formula": "Q = (FC + Π) / (P - VC)", "steps": ["Add Fixed Cost and Target Profit: FC + Π = 28,000 + 16,000 = Br. 44,000.", "Find the unit contribution margin: P - VC = 125 - 85 = Br. 40.", "Divide to find the required quantity: Q = 44,000 / 40 = 1,100 units.", "Since there is a positive profit, Q (1,100) is greater than the break-even quantity (700)."]}, {"id": 15, "section": "Manufacturing Break-Even Analysis", "topic": "Target Loss Quantity", "question": "A metalworks plant has the cost function TC = 40,000 + 30Q and sells its output at Br. 50 per unit. If the plant expects a loss of Br. 10,000 this quarter, how many units is it producing and selling?", "placeholder": "Enter quantity in units", "answer_display": "1,500 units", "answer_type": "number", "expected": 1500, "unit_hint": "Units", "given": "FC = Br. 40,000; VC = Br. 30; P = Br. 50; Expected Loss = Br. 10,000 (Π = -10,000)", "formula": "Q = (FC - Loss) / (P - VC)", "steps": ["Subtract the expected loss from Fixed Cost: FC - Loss = 40,000 - 10,000 = Br. 30,000.", "Find the unit contribution margin: P - VC = 50 - 30 = Br. 20.", "Divide to find the quantity level: Q = 30,000 / 20 = 1,500 units.", "Because there is a loss, Q (1,500) is below the break-even quantity (2,000)."]}, {"id": 16, "section": "Merchandising & Retail Business", "topic": "Margin on Retail Price", "question": "A retail clothing shop purchases a coat for Br. 400 (variable cost) and sells it for Br. 500. What is the profit margin (markup expressed as a percentage of the retail selling price)?", "placeholder": "Enter percentage (e.g. 25%)", "answer_display": "20%", "answer_type": "percent", "expected": 20, "unit_hint": "Percentage (%)", "given": "Variable Cost = Br. 400; Retail Selling Price = Br. 500", "formula": "Markup = Selling Price - Variable Cost; Margin = (Markup / Selling Price) × 100%", "steps": ["Compute the Birr markup: Markup = 500 - 400 = Br. 100.", "Divide the markup by the retail selling price: 100 / 500 = 0.20.", "Convert to a percentage: 0.20 × 100% = 20%."]}, {"id": 17, "section": "Merchandising & Retail Business", "topic": "Retail Break-Even Revenue (Margin & Commission)", "question": "A retail business sells all goods at a 35% margin on retail price, pays a 5% sales commission as other variable selling expense, and has Br. 27,000 in fixed costs. Find its break-even revenue (in Br.).", "placeholder": "Enter break-even revenue in Br.", "answer_display": "Br. 90,000", "answer_type": "number", "expected": 90000, "unit_hint": "Birr (Br.)", "given": "Margin = 35%; Commission Expense = 5%; FC = Br. 27,000", "formula": "CGS = 100% - Margin; Total VC% (m) = CGS + Other VC%; BER = FC / (1 - m)", "steps": ["Find Cost of Goods Sold (CGS) as a percentage of sales: 100% - 35% = 65%.", "Add the 5% commission expense to get Total Variable Cost percentage: m = 65% + 5% = 70% = 0.70.", "Write the retail cost equation: Y = 0.70X + 27,000.", "Apply the break-even revenue formula: BER = 27,000 / (1 - 0.70) = 27,000 / 0.30 = Br. 90,000."]}, {"id": 18, "section": "Merchandising & Retail Business", "topic": "Retail Break-Even Revenue (From Estimates)", "question": "A boutique estimates next quarter's total sales at Br. 80,000, total variable costs at Br. 52,000, and total fixed costs at Br. 14,000. Calculate the boutique's break-even revenue (in Br.).", "placeholder": "Enter break-even revenue in Br.", "answer_display": "Br. 40,000", "answer_type": "number", "expected": 40000, "unit_hint": "Birr (Br.)", "given": "Estimated Sales (TR) = Br. 80,000; Estimated TVC = Br. 52,000; FC = Br. 14,000", "formula": "m = TVC / TR; BER = FC / (1 - m)", "steps": ["Compute the variable cost ratio (m): m = 52,000 / 80,000 = 0.65.", "Write the total cost equation in terms of sales revenue X: Y = 0.65X + 14,000.", "Compute 1 - m = 1 - 0.65 = 0.35.", "Divide Fixed Cost by (1 - m): BER = 14,000 / 0.35 = Br. 40,000."]}, {"id": 19, "section": "Merchandising & Retail Business", "topic": "Retail Target Profit Revenue", "question": "An electronics retailer has the total cost equation Y = 0.75X + 32,000, where X is sales revenue in Birr. What sales revenue (in Br.) is required to earn a target profit of Br. 18,000?", "placeholder": "Enter required revenue in Br.", "answer_display": "Br. 200,000", "answer_type": "number", "expected": 200000, "unit_hint": "Birr (Br.)", "given": "m = 0.75; FC = Br. 32,000; Target Profit (Π) = Br. 18,000", "formula": "X = (FC + Π) / (1 - m)", "steps": ["Add Fixed Cost and Target Profit: FC + Π = 32,000 + 18,000 = Br. 50,000.", "Compute the contribution margin ratio: 1 - m = 1 - 0.75 = 0.25.", "Divide to find required sales revenue: X = 50,000 / 0.25 = Br. 200,000."]}, {"id": 20, "section": "Merchandising & Retail Business", "topic": "Revenue-to-Quantity Equation Conversion", "question": "A single-product retailer has the revenue-based cost equation Y = 0.60X + 15,000. If the item sells for Br. 50 per unit, what is the unit variable cost (in Br.) when converted into a quantity-based cost equation (TC = VC·Q + FC)?", "placeholder": "Enter unit variable cost in Br.", "answer_display": "Br. 30", "answer_type": "number", "expected": 30, "unit_hint": "Birr per unit", "given": "Revenue cost coefficient (m) = 0.60; FC = Br. 15,000; Unit Selling Price (P) = Br. 50", "formula": "VC = m × P (since X = P × Q, so Y = m(PQ) + FC = (mP)Q + FC)", "steps": ["Recall that to convert a revenue-based cost equation to a quantity-based cost equation, multiply the coefficient of X by the unit selling price P.", "Compute unit variable cost: VC = 0.60 × 50 = Br. 30 per unit.", "The resulting quantity-based cost equation is TC = 30Q + 15,000."]}];
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      try {
+        navigator.serviceWorker.register('../../sw.js').then(function() {
+          if (typeof caches !== 'undefined') {
+            caches.open('quiz-hub-v1').then(function(cache) {
+              cache.add(location.href).catch(function() {});
+            }).catch(function() {});
+          }
+        }).catch(function() {});
+      } catch (err) {}
+    }
 
-    const SECTIONS = [
-      'All',
-      'Developing Equations of a Line',
-      'Linear Cost-Output Relationships',
-      'Manufacturing Break-Even Analysis',
-      'Merchandising & Retail Business'
-    ];
-
-    // Per-question state keyed by problem id
-    const state = {
-      activeSection: 'All',
-      focusMode: false,
-      focusIndex: 0,
-      darkMode: false,
-      items: {}
+    window.QUIZ_CONFIG = {
+      id: 'business-math-mid',
+      title: 'Unit 1 Quiz · Linear Equations & Break-Even',
+      subject: 'Business Math'
     };
 
-    PROBLEMS.forEach(p => {
-      state.items[p.id] = {
-        input: '',
-        status: 'unchecked', // 'unchecked' | 'correct' | 'incorrect' | 'skipped'
-        revealed: false,
-        feedback: ''
-      };
-    });
+    const QUESTIONS = [{"id": 1, "part": "A", "title": "Taxi Fares", "prompt": "A taxi company charges a flat fee of Br. 50 plus Br. 12 for every kilometre travelled.", "hint": "In slope-intercept form Y = mX + b, the flat fee is the Y-intercept (b) and the per-km rate is the slope (m).", "items": [{"label": "(a) Total fare Y as a function of distance X (slope-intercept form)", "type": "radio", "options": ["Y = 12X + 50", "Y = 50X + 12", "Y = 12X - 50", "Y = 62X"], "answer": "Y = 12X + 50"}, {"label": "(b) What does the Y-intercept (50) represent?", "type": "radio", "options": ["The flat fee of Br. 50 charged even at 0 km", "The extra cost for every kilometre travelled", "The maximum fare the taxi can charge", "The distance travelled for Br. 50"], "answer": "The flat fee of Br. 50 charged even at 0 km"}, {"label": "(c) Find the fare for an 18 km trip (in Br.)", "type": "number", "prefix": "Br.", "answer": 266, "tolerance": 0.01}], "solution": ["(a) Slope = 12 (per km), intercept = 50, so Y = 12X + 50.", "(b) The slope means each extra kilometre adds Br. 12 to the fare. The intercept means the flat fee of Br. 50 is charged even at 0 km.", "(c) Y = 12(18) + 50 = 216 + 50 = Br. 266."]}, {"id": 2, "part": "A", "title": "Mobile Bill (Slope-Point Form)", "prompt": "A customer who uses 200 minutes in a month pays a total bill of Br. 260. Each additional minute raises the bill by Br. 0.50.", "hint": "Use Y - Y₁ = m(X - X₁) with point (200, 260) and slope m = 0.50.", "items": [{"label": "(a) Equation relating the monthly bill Y to minutes X", "type": "radio", "options": ["Y = 0.5X + 160", "Y = 0.5X + 260", "Y = 0.5X + 60", "Y = 200X + 0.5"], "answer": "Y = 0.5X + 160"}, {"label": "(b) Monthly bill for 500 minutes (in Br.)", "type": "number", "prefix": "Br.", "answer": 410, "tolerance": 0.01}, {"label": "(c) Bill with zero minutes (fixed monthly charge, in Br.)", "type": "number", "prefix": "Br.", "answer": 160, "tolerance": 0.01}], "solution": ["(a) Point (200, 260), slope 0.5: Y - 260 = 0.5(X - 200) → Y = 0.5X - 100 + 260 = 0.5X + 160.", "(b) Y = 0.5(500) + 160 = 250 + 160 = Br. 410.", "(c) At X = 0, Y = Br. 160. This is the fixed monthly charge paid before any minutes are used."]}, {"id": 3, "part": "A", "title": "Furniture Workshop (Two-Point Form)", "prompt": "A workshop spends Br. 9,000 to produce 20 chairs and Br. 15,000 to produce 50 chairs. Assume a linear relationship.", "hint": "First find the slope m = (15,000 - 9,000) / (50 - 20), then substitute a point to find fixed cost.", "items": [{"label": "(a) Variable cost per chair (slope, in Br.)", "type": "number", "prefix": "Br.", "answer": 200, "tolerance": 0.01}, {"label": "(b) Fixed cost (Y-intercept, in Br.)", "type": "number", "prefix": "Br.", "answer": 5000, "tolerance": 0.01}, {"label": "(c) Predicted cost of producing 35 chairs (in Br.)", "type": "number", "prefix": "Br.", "answer": 12000, "tolerance": 0.01}], "solution": ["(a) Slope = (15,000 - 9,000) / (50 - 20) = 6,000 / 30 = 200. Using (20, 9,000): Y - 9,000 = 200(X - 20) → Y = 200X + 5,000.", "(b) Fixed cost = Br. 5,000 (intercept). Variable cost = Br. 200 per chair (slope).", "(c) Y = 200(35) + 5,000 = 7,000 + 5,000 = Br. 12,000."]}, {"id": 4, "part": "A", "title": "Sales Representative's Pay", "prompt": "A representative earns a basic monthly salary plus a fixed percentage commission on sales. On sales of Br. 40,000 her total pay is Br. 5,000, and on sales of Br. 60,000 it is Br. 6,000.", "hint": "Slope = ΔPay / ΔSales gives the commission rate as a decimal. Multiply by 100 for percent.", "items": [{"label": "(a) Commission rate (in %)", "type": "number", "suffix": "%", "answer": 5, "tolerance": 0.01}, {"label": "(a/b) Basic monthly salary (Y-intercept, in Br.)", "type": "number", "prefix": "Br.", "answer": 3000, "tolerance": 0.01}, {"label": "(c) Sales level that gives total pay of Br. 8,000 (in Br.)", "type": "number", "prefix": "Br.", "answer": 100000, "tolerance": 0.01}], "solution": ["(a) Slope = (6,000 - 5,000) / (60,000 - 40,000) = 1,000 / 20,000 = 0.05 (5% commission). Y - 5,000 = 0.05(X - 40,000) → Y = 0.05X + 3,000. Basic salary = Br. 3,000.", "(b) Pay equation: Y = 0.05X + 3,000.", "(c) 8,000 = 0.05X + 3,000 → 0.05X = 5,000 → X = Br. 100,000."]}, {"id": 5, "part": "A", "title": "Horizontal and Vertical Lines", "prompt": "(a) A cooperative pays a licence fee of Br. 2,500 whether it produces 100 units or 400 units: points (100, 2,500) and (400, 2,500). (b) A warehouse has a fixed capacity of 5,000 units: points (5,000, 0) and (5,000, 800).", "hint": "Horizontal lines have constant Y and slope 0; vertical lines have constant X and undefined slope.", "items": [{"label": "(a) Equation and slope of the licence fee line", "type": "radio", "options": ["Y = 2,500 (slope = 0, horizontal)", "X = 2,500 (slope = 0, horizontal)", "Y = 2,500X (slope = 2,500)", "Y = 2,500 (slope = undefined)"], "answer": "Y = 2,500 (slope = 0, horizontal)"}, {"label": "(b) Equation of the warehouse capacity line and why it cannot be written as Y = mX + b", "type": "radio", "options": ["X = 5,000; its slope is undefined and it has no single Y for each X", "Y = 5,000; its slope is zero so m disappears", "X = 5,000; its Y-intercept is 5,000", "Y = 800X + 5,000; it is not linear"], "answer": "X = 5,000; its slope is undefined and it has no single Y for each X"}], "solution": ["(a) Slope = (2,500 - 2,500)/(400 - 100) = 0. The Y-values are equal, so the line is horizontal: Y = 2,500. The licence fee does not change with output.", "(b) The X-values are equal (5,000), so the line is vertical: X = 5,000. Its slope is (800 - 0)/(5,000 - 5,000) = 800/0, which is undefined. A vertical line has no single Y for each X, so it cannot take the form Y = mX + b."]}, {"id": 6, "part": "A", "title": "Parallel and Perpendicular Lines", "prompt": "(a) Supplier A's cost is Y = 8X + 1,200 and Supplier B's is Y = 8X + 2,000. (b) Find the line through (10, 4) perpendicular to Y = (2/5)X + 7. (c) Check Y = (3/4)X + 2 and Y = -(4/3)X + 9.", "hint": "Parallel lines have equal slopes. Perpendicular lines have slopes whose product is -1 (negative reciprocals).", "items": [{"label": "(a) How do Supplier A and Supplier B compare?", "type": "radio", "options": ["Parallel lines: same variable cost (Br. 8/unit), but B's fixed cost is Br. 800 higher", "Perpendicular lines: B has lower variable cost than A", "Intersecting lines: B becomes cheaper at high output", "Parallel lines: same fixed cost, different variable costs"], "answer": "Parallel lines: same variable cost (Br. 8/unit), but B's fixed cost is Br. 800 higher"}, {"label": "(b) Equation of the line through (10, 4) perpendicular to Y = (2/5)X + 7", "type": "radio", "options": ["Y = -2.5X + 29", "Y = 2.5X - 21", "Y = -0.4X + 8", "Y = -2.5X + 4"], "answer": "Y = -2.5X + 29"}, {"label": "(c) Product of slopes (3/4) × (-4/3) confirming perpendicularity", "type": "number", "answer": -1, "tolerance": 0.001}], "solution": ["(a) Both slopes equal 8, so the lines are parallel. Both suppliers have the same variable cost (Br. 8/unit), but B's fixed cost is Br. 800 higher (2,000 - 1,200), so B is Br. 800 more costly at every output level.", "(b) Perpendicular slope = -5/2 = -2.5. Using (10, 4): Y - 4 = -2.5(X - 10) → Y = -2.5X + 25 + 4 = -2.5X + 29.", "(c) (3/4) × (-4/3) = -1, so the lines are perpendicular."]}, {"id": 7, "part": "A", "title": "Lines Through the Origin", "prompt": "A shop sells an item at Br. 35 per unit, with fixed costs of Br. 7,000 and variable cost of Br. 15 per unit.", "hint": "A line passes through the origin (0, 0) if and only if its constant term (Y-intercept) is 0.", "items": [{"label": "(a) Total revenue function TR (which passes through the origin)", "type": "radio", "options": ["TR = 35Q", "TR = 35Q + 7,000", "TR = 15Q", "TR = 20Q"], "answer": "TR = 35Q"}, {"label": "(b) Why does the total cost line TC = 15Q + 7,000 NOT pass through the origin?", "type": "radio", "options": ["At Q = 0, TC = Br. 7,000 because fixed costs are incurred even with no production", "Because variable cost is Br. 15 per unit", "Because total cost is always lower than revenue", "Because TC has a negative slope"], "answer": "At Q = 0, TC = Br. 7,000 because fixed costs are incurred even with no production"}, {"label": "(c) Select ALL equations that pass through the origin", "type": "checkbox", "options": ["Y = 4X", "Y = 4X - 6", "3Y = 12X", "2X + 5Y = 0"], "answer": ["Y = 4X", "3Y = 12X", "2X + 5Y = 0"]}], "solution": ["(a) TR = 35Q. When Q = 0, TR = 0 and there is no constant term, so it passes through the origin (no sales, no revenue).", "(b) TC = 15Q + 7,000. At Q = 0, TC = Br. 7,000, so the line starts on the Y-axis above the origin.", "(c) Y = 4X (yes); Y = 4X - 6 (no, intercept -6); 3Y = 12X → Y = 4X (yes); 2X + 5Y = 0 → Y = -0.4X (yes)."]}, {"id": 8, "part": "A", "title": "Recognising Linear Equations", "prompt": "Classify the following equations as linear or non-linear, and rewrite the linear ones in Y = mX + b form: (a) 3X + 2Y = 12, (b) Y = 5X² + 3, (c) 4X + 2XY = 9, (d) Y = 7 - 0.5X.", "hint": "A linear equation has variables only to the first power and no products of variables (like XY).", "items": [{"label": "Select ALL equations that are linear", "type": "checkbox", "options": ["(a) 3X + 2Y = 12", "(b) Y = 5X² + 3", "(c) 4X + 2XY = 9", "(d) Y = 7 - 0.5X"], "answer": ["(a) 3X + 2Y = 12", "(d) Y = 7 - 0.5X"]}, {"label": "(a) Slope of 3X + 2Y = 12 when rewritten as Y = mX + b", "type": "number", "answer": -1.5, "tolerance": 0.01}, {"label": "(d) Y-intercept of Y = 7 - 0.5X", "type": "number", "answer": 7, "tolerance": 0.01}], "solution": ["(a) Linear: 2Y = 12 - 3X → Y = -1.5X + 6 (slope = -1.5, intercept = 6).", "(b) Not linear, because of the X² term.", "(c) Not linear, because 2XY is a constant times the product of two variables.", "(d) Linear: Y = -0.5X + 7 (slope = -0.5, intercept = 7)."]}, {"id": 9, "part": "B", "title": "Shoe Factory", "prompt": "A shoe factory has monthly fixed costs of Br. 45,000 and a variable cost of Br. 120 per pair. Each pair sells for Br. 200.", "hint": "Contribution margin per pair = P - VC = 200 - 120 = Br. 80. Round break-even quantity up to a whole pair.", "items": [{"label": "(a) Profit function", "type": "radio", "options": ["Profit = 80Q - 45,000", "Profit = 120Q - 45,000", "Profit = 200Q - 45,000", "Profit = 80Q + 45,000"], "answer": "Profit = 80Q - 45,000"}, {"label": "(b) Break-even quantity (rounded up to whole pairs)", "type": "number", "suffix": "pairs", "answer": 563, "tolerance": 0.01}, {"label": "(b) Exact break-even sales revenue (at 562.5 pairs, in Br.)", "type": "number", "prefix": "Br.", "answer": 112500, "tolerance": 100}, {"label": "(c) Profit if 800 pairs are produced and sold (in Br.)", "type": "number", "prefix": "Br.", "answer": 19000, "tolerance": 0.01}], "solution": ["(a) TC = 120Q + 45,000; TR = 200Q; Profit = TR - TC = 80Q - 45,000.", "(b) 200Q = 120Q + 45,000 → 80Q = 45,000 → Qe = 562.5, which rounds up to 563 pairs. Break-even revenue = 562.5 × 200 = Br. 112,500 (563 pairs gives Br. 112,600).", "(c) Profit = 80(800) - 45,000 = 64,000 - 45,000 = Br. 19,000.", "(d) Below 563 pairs the factory makes a loss; above it each extra pair adds Br. 80 of profit."]}, {"id": 10, "part": "B", "title": "Reading the Break-Even Graph", "prompt": "Using the shoe factory in Problem 9 (TR = 200Q, TC = 120Q + 45,000, TFC = 45,000), explore the interactive graph below and answer the conceptual questions.", "hint": "Move the slider on the chart to compare TR and TC on the left and right of Q = 562.5.", "hasChart": true, "items": [{"label": "(a) To the left of the break-even point (Q < 562.5), which line lies above and what region is it?", "type": "radio", "options": ["TC lies above TR — Loss region", "TR lies above TC — Profit region", "TFC lies above TC — Loss region", "TR lies above TC — Loss region"], "answer": "TC lies above TR — Loss region"}, {"label": "(b) Why does TR start at (0, 0) while TC starts at (0, 45,000)?", "type": "radio", "options": ["Zero sales generate zero revenue, whereas fixed costs (Br. 45,000) are paid even at zero output", "Because the selling price is higher than the variable cost", "Because variable cost is Br. 45,000 at zero output", "Because revenue only starts after break-even"], "answer": "Zero sales generate zero revenue, whereas fixed costs (Br. 45,000) are paid even at zero output"}, {"label": "(c) What does the growing vertical gap between TC and TFC represent?", "type": "radio", "options": ["Total Variable Cost (120Q), which rises with every extra unit produced", "Net Profit (80Q - 45,000)", "Total Fixed Cost (45,000)", "Average Total Cost"], "answer": "Total Variable Cost (120Q), which rises with every extra unit produced"}], "solution": ["TR starts at the origin with slope 200; TC starts at 45,000 with slope 120; TFC is horizontal at 45,000. TR and TC cross at (562.5, Br. 112,500).", "(a) Left of crossing: TC > TR (loss region). Right of crossing: TR > TC (profit region).", "(b) No sales means no revenue (origin); fixed costs are paid even at zero output (TC starts at Br. 45,000).", "(c) The vertical gap between TC and TFC is total variable cost (120Q), which grows with output."]}, {"id": 11, "part": "B", "title": "Average and Marginal Cost", "prompt": "A bakery has the cost function TC = 6Q + 24,000 and sells each loaf at Br. 14.", "hint": "AFC = FC / Q, AVC = 6, ATC = AFC + AVC. Break-even occurs where ATC = Price.", "items": [{"label": "(a) Marginal Cost (MC) and Average Variable Cost (AVC) in Br.", "type": "number", "prefix": "Br.", "answer": 6, "tolerance": 0.01}, {"label": "(b) Average Total Cost (ATC) at Q = 1,000 loaves (in Br.)", "type": "number", "prefix": "Br.", "answer": 30, "tolerance": 0.01}, {"label": "(b) Average Total Cost (ATC) at Q = 6,000 loaves (in Br.)", "type": "number", "prefix": "Br.", "answer": 10, "tolerance": 0.01}, {"label": "(d) At which quantity does ATC equal the selling price (Br. 14), indicating break-even?", "type": "number", "suffix": "loaves", "answer": 3000, "tolerance": 0.01}], "solution": ["(a) AVC = 6, MC = slope of TC = 6, AR = P = 14.", "(b) Q=1,000: AFC=24, AVC=6, ATC=30. Q=3,000: AFC=8, AVC=6, ATC=14. Q=6,000: AFC=4, AVC=6, ATC=10.", "(c) AVC and MC stay constant at 6, but fixed cost is spread over more units, so AFC falls and pulls ATC down.", "(d) At Q = 3,000, ATC = 14 = P (break-even). At 6,000 loaves, ATC (10) < P (14), earning Br. 4/unit = Br. 24,000 profit."]}, {"id": 12, "part": "B", "title": "Target Profit and Expected Loss", "prompt": "A firm has fixed costs of Br. 80,000, a variable cost of Br. 40 per unit, and a selling price of Br. 90.", "hint": "Contribution margin = 90 - 40 = Br. 50/unit. Use Q = (FC + Profit)/(P - VC) and Q = (FC - Loss)/(P - VC).", "items": [{"label": "(a) Break-even quantity (units)", "type": "number", "suffix": "units", "answer": 1600, "tolerance": 0.01}, {"label": "(b) Units required to earn a target profit of Br. 120,000", "type": "number", "suffix": "units", "answer": 4000, "tolerance": 0.01}, {"label": "(c) Units produced and sold if the firm expects a loss of Br. 30,000", "type": "number", "suffix": "units", "answer": 1000, "tolerance": 0.01}], "solution": ["(a) Qe = 80,000 / (90 - 40) = 80,000 / 50 = 1,600 units.", "(b) Q = (80,000 + 120,000) / 50 = 200,000 / 50 = 4,000 units.", "(c) Q = (80,000 - 30,000) / 50 = 50,000 / 50 = 1,000 units.", "(d) Profit requires output above break-even (4,000 > 1,600); a loss occurs below break-even (1,000 < 1,600)."]}, {"id": 13, "part": "B", "title": "Changing One Variable at a Time", "prompt": "A company has fixed costs of Br. 60,000, variable cost of Br. 15/unit, and selling price of Br. 25 (base Qe = 6,000 units). Holding other factors constant, find the new break-even quantity under each change.", "hint": "Recalculate Qe = FC / (P - VC) for each scenario. Round up to whole units if needed.", "items": [{"label": "(a) New Qe if fixed costs fall by Br. 15,000 (to Br. 45,000)", "type": "number", "suffix": "units", "answer": 4500, "tolerance": 0.01}, {"label": "(b) New Qe if variable cost falls by Br. 2 (to Br. 13)", "type": "number", "suffix": "units", "answer": 5000, "tolerance": 0.01}, {"label": "(c) New Qe if selling price rises by Br. 3 (to Br. 28, rounded up)", "type": "number", "suffix": "units", "answer": 4616, "tolerance": 0.01}, {"label": "Which relationship with Qe is INVERSE?", "type": "radio", "options": ["Selling price (higher price lowers Qe)", "Fixed cost (higher FC lowers Qe)", "Unit variable cost (higher VC lowers Qe)", "All three are inverse"], "answer": "Selling price (higher price lowers Qe)"}], "solution": ["Base case: Qe = 60,000 / (25 - 15) = 6,000 units.", "(a) FC = 45,000 → Qe = 45,000 / 10 = 4,500 units (direct relationship).", "(b) VC = 13 → Qe = 60,000 / 12 = 5,000 units (direct relationship).", "(c) P = 28 → Qe = 60,000 / 13 = 4,615.4 → 4,616 units (inverse relationship).", "Recommendation: Reduce fixed costs or variable cost first—both lower Qe without risking customer loss from a price hike."]}, {"id": 14, "part": "B", "title": "Coffee Packing Firm", "prompt": "In its first year, a coffee-packing firm sold 30,000 packs at Br. 80 each. Its total variable cost was Br. 1,200,000 and its total fixed cost was Br. 480,000.", "hint": "Find unit variable cost first: TVC / Q = 1,200,000 / 30,000 = Br. 40 per pack.", "items": [{"label": "(b) Break-even quantity (packs)", "type": "number", "suffix": "packs", "answer": 12000, "tolerance": 0.01}, {"label": "(c) Actual profit earned on 30,000 packs (in Br.)", "type": "number", "prefix": "Br.", "answer": 720000, "tolerance": 0.01}, {"label": "(d) Profit (enter negative for loss) if only 10,000 packs had been sold (in Br.)", "type": "number", "prefix": "Br.", "answer": -80000, "tolerance": 0.01}], "solution": ["Unit variable cost = 1,200,000 / 30,000 = Br. 40.", "(a) TR = 80Q; TC = 40Q + 480,000; Profit = 40Q - 480,000.", "(b) Qe = 480,000 / (80 - 40) = 12,000 packs.", "(c) Profit = 40(30,000) - 480,000 = 1,200,000 - 480,000 = Br. 720,000.", "(d) Profit = 40(10,000) - 480,000 = -Br. 80,000 (a loss, since 10,000 < 12,000)."]}, {"id": 15, "part": "B", "title": "Shutdown Decision", "prompt": "A company's cost function for the next season is C = 240,000 + 8Q, and its product sells for Br. 10 per unit. Because of a strike, the most it can produce is 90,000 units.", "hint": "Compare the loss from operating at 90,000 units against the loss from shutting down (paying fixed costs only).", "items": [{"label": "(a) Break-even sales volume in birr", "type": "number", "prefix": "Br.", "answer": 1200000, "tolerance": 0.01}, {"label": "(b) Company's cost if it shuts down (Q = 0, in Br.)", "type": "number", "prefix": "Br.", "answer": 240000, "tolerance": 0.01}, {"label": "(c) At 90,000 units, should the company shut down or keep operating?", "type": "radio", "options": ["Keep operating — loss is Br. 60,000 vs. Br. 240,000 if shut down (covers Br. 180,000 of FC)", "Shut down — because 90,000 is below the 120,000 break-even quantity", "Keep operating — it earns a profit of Br. 60,000", "Shut down — variable cost exceeds selling price"], "answer": "Keep operating — loss is Br. 60,000 vs. Br. 240,000 if shut down (covers Br. 180,000 of FC)"}], "solution": ["(a) Qe = 240,000 / (10 - 8) = 120,000 units. Break-even sales volume = 120,000 × 10 = Br. 1,200,000.", "(b) At Q = 0, C = Br. 240,000 (fixed cost).", "(c) At 90,000 units: TR = 900,000, C = 960,000 → loss of Br. 60,000. Shutting down loses Br. 240,000. Operating covers Br. 180,000 of fixed costs, so keep operating (assuming fixed costs are unavoidable)."]}, {"id": 16, "part": "B", "title": "Juice Stand", "prompt": "A student invests Br. 18,000 in equipment for a juice stand. Each cup costs Br. 7 to make and sells for Br. 15.", "hint": "Contribution margin per cup = 15 - 7 = Br. 8.", "items": [{"label": "(a) Cups needed to break even", "type": "number", "suffix": "cups", "answer": 2250, "tolerance": 0.01}, {"label": "(b) Days to break even at 150 cups per day", "type": "number", "suffix": "days", "answer": 15, "tolerance": 0.01}, {"label": "(c) Profit after selling 3,000 cups (in Br.)", "type": "number", "prefix": "Br.", "answer": 6000, "tolerance": 0.01}], "solution": ["(a) Qe = 18,000 / (15 - 7) = 18,000 / 8 = 2,250 cups.", "(b) 2,250 / 150 = 15 days.", "(c) Profit = 8Q - 18,000. At Q = 3,000: 24,000 - 18,000 = Br. 6,000."]}, {"id": 17, "part": "B", "title": "Printing Quotation", "prompt": "A print shop's cost is Br. 2,600 for 200 copies and Br. 4,600 for 600 copies (linear relationship). Copies sell for Br. 9 each.", "hint": "Find slope (VC/copy) and intercept (setup FC) from the two points first.", "items": [{"label": "(a) Cost equation Y in terms of copies X", "type": "radio", "options": ["Y = 5X + 1,600", "Y = 5X + 2,600", "Y = 4X + 1,800", "Y = 10X + 600"], "answer": "Y = 5X + 1,600"}, {"label": "(b) Break-even quantity at Br. 9 per copy", "type": "number", "suffix": "copies", "answer": 400, "tolerance": 0.01}, {"label": "(c) Profit on a run of 1,000 copies (in Br.)", "type": "number", "prefix": "Br.", "answer": 2400, "tolerance": 0.01}], "solution": ["(a) Slope = (4,600 - 2,600)/(600 - 200) = 2,000/400 = 5. Y - 2,600 = 5(X - 200) → Y = 5X + 1,600 (VC = Br. 5/copy, setup FC = Br. 1,600).", "(b) Qe = 1,600 / (9 - 5) = 400 copies.", "(c) Profit = 4(1,000) - 1,600 = Br. 2,400."]}, {"id": 18, "part": "C", "title": "Markup versus Margin", "prompt": "A retailer buys an item for Br. 240 and sells it for Br. 300. Selling expenses are 2% of the selling price and fixed costs are FC.", "hint": "Markup % = Profit / Cost; Margin % = Profit / Selling Price. COGS % = 100% - Margin %.", "items": [{"label": "(a) Markup as a percentage of cost (%)", "type": "number", "suffix": "%", "answer": 25, "tolerance": 0.01}, {"label": "(a) Margin as a percentage of selling price (%)", "type": "number", "suffix": "%", "answer": 20, "tolerance": 0.01}, {"label": "(b) Cost of goods sold as a percentage of selling price (%)", "type": "number", "suffix": "%", "answer": 80, "tolerance": 0.01}, {"label": "(c) Total cost equation in terms of sales revenue X", "type": "radio", "options": ["Y = 0.82X + FC", "Y = 0.80X + FC", "Y = 0.77X + FC", "Y = 0.22X + FC"], "answer": "Y = 0.82X + FC"}], "solution": ["(a) Markup = 300 - 240 = Br. 60. On cost: 60/240 = 25%. As margin on selling price: 60/300 = 20%.", "(b) COGS = 240/300 = 80% of selling price (100% - 20%).", "(c) Variable cost = 80% (goods) + 2% (selling expense) = 82% of revenue → Y = 0.82X + FC."]}, {"id": 19, "part": "C", "title": "Clothing Store", "prompt": "A store earns a margin of 35% on all items and pays a 5% sales commission. Its fixed costs are Br. 30,000 per month.", "hint": "COGS = 100% - 35% = 65%. Add 5% commission → m = 0.70. Break-even revenue Xe = FC / (1 - m).", "items": [{"label": "(a) Total cost equation in terms of sales revenue X", "type": "radio", "options": ["Y = 0.70X + 30,000", "Y = 0.65X + 30,000", "Y = 0.40X + 30,000", "Y = 0.30X + 30,000"], "answer": "Y = 0.70X + 30,000"}, {"label": "(b) Break-even revenue (in Br.)", "type": "number", "prefix": "Br.", "answer": 100000, "tolerance": 0.01}, {"label": "(c) Revenue needed to earn a profit of Br. 15,000 (in Br.)", "type": "number", "prefix": "Br.", "answer": 150000, "tolerance": 0.01}, {"label": "(d) Profit (negative for loss) if sales are Br. 80,000 (in Br.)", "type": "number", "prefix": "Br.", "answer": -6000, "tolerance": 0.01}], "solution": ["(a) COGS = 65%; + 5% commission = 70% variable cost → Y = 0.70X + 30,000.", "(b) Xe = 30,000 / (1 - 0.70) = 30,000 / 0.30 = Br. 100,000.", "(c) X = (30,000 + 15,000) / 0.30 = Br. 150,000.", "(d) Profit = 0.30(80,000) - 30,000 = 24,000 - 30,000 = -Br. 6,000 (a loss)."]}, {"id": 20, "part": "C", "title": "Quarterly Forecast", "prompt": "A retailer estimates that sales next quarter will be Br. 90,000, fixed costs Br. 9,000, and variable costs Br. 63,000.", "hint": "Variable cost ratio m = VC / Sales = 63,000 / 90,000.", "items": [{"label": "(a) Variable cost ratio m (decimal)", "type": "number", "answer": 0.7, "tolerance": 0.005}, {"label": "(b) Break-even revenue (in Br.)", "type": "number", "prefix": "Br.", "answer": 30000, "tolerance": 0.01}, {"label": "(c) Profit at the estimated sales level of Br. 90,000 (in Br.)", "type": "number", "prefix": "Br.", "answer": 18000, "tolerance": 0.01}], "solution": ["(a) m = 63,000 / 90,000 = 0.7 → Y = 0.7X + 9,000.", "(b) Xe = 9,000 / (1 - 0.7) = 9,000 / 0.3 = Br. 30,000.", "(c) Profit = 0.3(90,000) - 9,000 = 27,000 - 9,000 = Br. 18,000."]}, {"id": 21, "part": "C", "title": "From Revenue to Quantity", "prompt": "Suppose the retailer in Problem 20 (Y = 0.7X + 9,000, Xe = Br. 30,000) sells a single product at Br. 150 per unit.", "hint": "Substitute X = 150Q into Y = 0.7X + 9,000.", "items": [{"label": "(a) Cost equation in terms of quantity Q", "type": "radio", "options": ["Y = 105Q + 9,000", "Y = 150Q + 9,000", "Y = 45Q + 9,000", "Y = 0.7Q + 9,000"], "answer": "Y = 105Q + 9,000"}, {"label": "(b) Break-even quantity (units)", "type": "number", "suffix": "units", "answer": 200, "tolerance": 0.01}, {"label": "(c) Why is this conversion impossible for a multi-product store?", "type": "radio", "options": ["A multi-product store has many prices and an unknown sales mix, so Qe = Xe / P cannot use one single price", "Fixed costs cannot be calculated for multi-product stores", "Variable cost ratios do not exist for multi-product stores", "Break-even revenue cannot be found for multi-product stores"], "answer": "A multi-product store has many prices and an unknown sales mix, so Qe = Xe / P cannot use one single price"}], "solution": ["(a) Replace X with 150Q: Y = 0.7(150Q) + 9,000 = 105Q + 9,000.", "(b) Qe = 9,000 / (150 - 105) = 9,000 / 45 = 200 units. Check: 200 × 150 = Br. 30,000.", "(c) Converting needs one price, whereas a multi-product store has many prices and unknown sales mix."]}, {"id": 22, "part": "C", "title": "Electronics Shop", "prompt": "A shop sells phones, televisions, and laptops, all at a 20% margin, and pays selling expenses of 3% of revenue. Its fixed costs are Br. 51,000.", "hint": "COGS = 80% + 3% selling expense = 83% (m = 0.83). Then 1 - m = 0.17.", "items": [{"label": "(a) Break-even revenue for the shop (in Br.)", "type": "number", "prefix": "Br.", "answer": 300000, "tolerance": 0.01}, {"label": "(c) If the shop sold ONLY phones at Br. 20,000 each, how many phones to break even?", "type": "number", "suffix": "phones", "answer": 15, "tolerance": 0.01}], "solution": ["(a) Variable cost = 80% + 3% = 83% (m = 0.83). Xe = 51,000 / (1 - 0.83) = 51,000 / 0.17 = Br. 300,000.", "(b) Products have different prices, unit variable costs, and unknown sales mix, so no single whole-shop Qe exists.", "(c) Qe = 300,000 / 20,000 = 15 phones."]}, {"id": 23, "part": "D", "title": "Choosing a Machine", "prompt": "A firm can buy Machine A (FC = Br. 60,000, VC = Br. 5/unit) or Machine B (FC = Br. 20,000, VC = Br. 9/unit). The product sells for Br. 15.", "hint": "For the indifference point, set TC_A = TC_B: 60,000 + 5Q = 20,000 + 9Q.", "items": [{"label": "(a) Break-even quantity for Machine A (units)", "type": "number", "suffix": "units", "answer": 6000, "tolerance": 0.01}, {"label": "(a) Break-even quantity for Machine B (rounded up to whole units)", "type": "number", "suffix": "units", "answer": 3334, "tolerance": 0.01}, {"label": "(b) Output level where both machines have the exact same total cost (units)", "type": "number", "suffix": "units", "answer": 10000, "tolerance": 0.01}, {"label": "(c) Which machine should the firm choose if it expects to sell 12,000 units?", "type": "radio", "options": ["Machine A (Total Cost Br. 120,000; Profit Br. 60,000)", "Machine B (Total Cost Br. 128,000; Profit Br. 52,000)", "Either machine — costs are identical at 12,000 units"], "answer": "Machine A (Total Cost Br. 120,000; Profit Br. 60,000)"}], "solution": ["(a) Machine A: Qe = 60,000 / (15 - 5) = 6,000 units. Machine B: Qe = 20,000 / (15 - 9) = 3,333.3 → 3,334 units.", "(b) 60,000 + 5Q = 20,000 + 9Q → 40,000 = 4Q → Q = 10,000 units.", "(c) At 12,000 units (> 10,000), Machine A costs Br. 120,000 (profit Br. 60,000) vs. Machine B at Br. 128,000 (profit Br. 52,000). Choose Machine A."]}, {"id": 24, "part": "D", "title": "Price Cut Proposal", "prompt": "A company sells 5,000 units/year at Br. 20 with VC = Br. 12 and FC = Br. 30,000. Management proposes cutting price to Br. 18, expecting sales to rise to 8,000 units.", "hint": "Compare current vs. proposed profit and break-even quantity, then find the Q at Br. 18 that matches current profit (Br. 10,000).", "items": [{"label": "(a) Current profit (in Br.)", "type": "number", "prefix": "Br.", "answer": 10000, "tolerance": 0.01}, {"label": "(a) Current break-even quantity (units)", "type": "number", "suffix": "units", "answer": 3750, "tolerance": 0.01}, {"label": "(b) Expected profit at Br. 18 and 8,000 units (in Br.)", "type": "number", "prefix": "Br.", "answer": 18000, "tolerance": 0.01}, {"label": "(b) New break-even quantity at Br. 18 (units)", "type": "number", "suffix": "units", "answer": 5000, "tolerance": 0.01}, {"label": "(c) Minimum units needed at Br. 18 just to match today's Br. 10,000 profit (rounded up)", "type": "number", "suffix": "units", "answer": 6667, "tolerance": 0.01}], "solution": ["(a) Current profit = (20 - 12)(5,000) - 30,000 = Br. 10,000. Current Qe = 30,000 / 8 = 3,750 units.", "(b) Expected profit = (18 - 12)(8,000) - 30,000 = Br. 18,000. New Qe = 30,000 / 6 = 5,000 units.", "(c) To match Br. 10,000 profit: 6Q - 30,000 = 10,000 → Q = 6,667 units. Adopt only if management is confident sales will exceed 6,667 and approach 8,000."]}, {"id": 25, "part": "D", "title": "Bottled Water Plant", "prompt": "A plant has annual fixed costs of Br. 750,000, VC = Br. 3.50/bottle, selling price = Br. 7.00, and capacity = 300,000 bottles/year. Owners want a target profit of Br. 450,000.", "hint": "Contribution margin = 7.00 - 3.50 = Br. 3.50. For (d), solve (P - 3.50)(300,000) - 750,000 = 450,000.", "items": [{"label": "(b) Break-even quantity (rounded up to whole bottles)", "type": "number", "suffix": "bottles", "answer": 214286, "tolerance": 0.01}, {"label": "(b) Exact break-even revenue (in Br.)", "type": "number", "prefix": "Br.", "answer": 1500000, "tolerance": 10}, {"label": "(c) Profit at full capacity of 300,000 bottles (in Br.)", "type": "number", "prefix": "Br.", "answer": 300000, "tolerance": 0.01}, {"label": "(d) Minimum selling price to achieve Br. 450,000 profit at full capacity (in Br.)", "type": "number", "prefix": "Br.", "answer": 7.5, "tolerance": 0.01}], "solution": ["(a) TC = 3.5Q + 750,000; TR = 7Q; Profit = 3.5Q - 750,000.", "(b) Qe = 750,000 / 3.5 = 214,285.7 → 214,286 bottles. Break-even revenue = 214,285.7 × 7 = Br. 1,500,000.", "(c) Profit = 3.5(300,000) - 750,000 = Br. 300,000.", "(d) Required Q at Br. 7 = (750,000 + 450,000)/3.5 = 342,857 bottles (> 300,000 capacity, not achievable). At capacity: (P - 3.5)(300,000) = 1,200,000 → P - 3.5 = 4 → P = Br. 7.50.", "(e) The Br. 0.50 (~7%) rise is modest, but only works if all 300,000 bottles still sell."]}];
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
+    const PART_NAMES = {
+      A: "Part A: Linear Equations & Lines",
+      B: "Part B: Cost-Output & Manufacturing Break-Even",
+      C: "Part C: Retail & Merchandising Break-Even Revenue",
+      D: "Part D: Integrated Decision Problems"
+    };
 
-    function parseLinearExpression(rawExpr, varChar) {
-      // Normalize unicode minus, commas inside numbers, spaces, multiplication dots
-      let expr = rawExpr
-        .replace(/[\u2212\u2013\u2014]/g, '-')
-        .replace(/,/g, '')
-        .replace(/\*/g, '')
-        .replace(/\s+/g, '')
-        .toLowerCase();
+    const PART_LABELS = {
+      A: "Part A · Equations",
+      B: "Part B · Manufacturing",
+      C: "Part C · Retail",
+      D: "Part D · Decisions"
+    };
 
-      // Strip optional left-hand side up to '='
-      if (expr.includes('=')) {
-        const parts = expr.split('=');
-        if (parts.length !== 2) return null;
-        expr = parts[1];
-      }
-      if (!expr) return null;
+    const STORAGE_KEY = "unit1_breakeven_quiz_v1";
+    const THEME_KEY = "unit1_quiz_theme_v1";
+    const THEME_COLORS = {
+      paper: "#f2efe6",
+      midnight: "#0b1120",
+      obsidian: "#070809",
+      dusk: "#140f11"
+    };
 
-      // Tokenize signed terms like +18x, -9600, 3500, x, -x
-      const normalized = expr.replace(/-/g, '+-');
-      const rawTerms = normalized.split('+').filter(Boolean);
-      if (rawTerms.length === 0) return null;
+    const STATUS_LABELS = {
+      correct: "All correct",
+      partial: "Partly correct",
+      incorrect: "Needs review",
+      answered: "Saved",
+      unanswered: "Not started"
+    };
 
-      let m = 0;
-      let b = 0;
-      const v = varChar.toLowerCase();
+    const state = {
+      theme: document.documentElement.getAttribute("data-theme") || "paper",
+      mode: "study",
+      examSubmitted: false,
+      filterPart: "ALL",
+      currentId: 1,
+      view: "question",
+      answers: {},
+      checked: {},
+      showHint: {},
+      showSolution: {},
+      chartQ: 563
+    };
 
-      for (const term of rawTerms) {
-        if (term.endsWith(v)) {
-          const coeffStr = term.slice(0, -1);
-          if (coeffStr === '' || coeffStr === '+') {
-            m += 1;
-          } else if (coeffStr === '-') {
-            m -= 1;
-          } else {
-            const val = Number(coeffStr);
-            if (!Number.isFinite(val)) return null;
-            m += val;
-          }
-        } else {
-          const val = Number(term);
-          if (!Number.isFinite(val)) return null;
-          b += val;
-        }
-      }
-      return { m, b };
-    }
-
-    function parseNumericInput(raw) {
-      let cleaned = raw
-        .trim()
-        .replace(/[\u2212\u2013\u2014]/g, '-')
-        .replace(/,/g, '')
-        .replace(/\b(br\.?|birr|etb|usd|units?|chairs?|shirts?|jackets?|bags?|bottles?|pairs?|guests?|booklets?|cakes?|bars?|per\s+\w+|percent)\b/gi, '')
-        .replace(/[$%]/g, '')
-        .trim();
-      if (!cleaned) return null;
-      const num = Number(cleaned);
-      return Number.isFinite(num) ? num : null;
-    }
-
-    function gradeAnswer(problem, rawInput) {
-      const trimmed = (rawInput || '').trim();
-      if (!trimmed) {
-        return {
-          status: 'skipped',
-          feedback: 'No answer entered — official answer and steps revealed below.'
-        };
-      }
-
-      if (problem.answer_type === 'number') {
-        const parsed = parseNumericInput(trimmed);
-        if (parsed !== null && Math.abs(parsed - problem.expected) <= 0.01) {
-          return {
-            status: 'correct',
-            feedback: 'Correct! Your answer matches ' + problem.answer_display + '.'
-          };
-        }
-        return {
-          status: 'incorrect',
-          feedback: 'Not quite. You entered "' + trimmed + '", but the correct answer is ' + problem.answer_display + '.'
-        };
-      }
-
-      if (problem.answer_type === 'percent') {
-        const parsed = parseNumericInput(trimmed);
-        const expected = problem.expected;
-        if (
-          parsed !== null &&
-          (Math.abs(parsed - expected) <= 0.01 || Math.abs(parsed - expected / 100) <= 0.0001)
-        ) {
-          return {
-            status: 'correct',
-            feedback: 'Correct! Your answer matches ' + problem.answer_display + '.'
-          };
-        }
-        return {
-          status: 'incorrect',
-          feedback: 'Not quite. You entered "' + trimmed + '", but the correct answer is ' + problem.answer_display + '.'
-        };
-      }
-
-      if (problem.answer_type === 'equation_yx' || problem.answer_type === 'equation_tpq') {
-        const varChar = problem.answer_type === 'equation_yx' ? 'x' : 'q';
-        const parsed = parseLinearExpression(trimmed, varChar);
-        if (
-          parsed &&
-          Math.abs(parsed.m - problem.expected.m) <= 0.01 &&
-          Math.abs(parsed.b - problem.expected.b) <= 0.01
-        ) {
-          return {
-            status: 'correct',
-            feedback: 'Correct! Your linear equation is algebraically equivalent to ' + problem.answer_display + '.'
-          };
-        }
-        return {
-          status: 'incorrect',
-          feedback: 'Not quite. You entered "' + trimmed + '", but the correct equation is ' + problem.answer_display + '.'
-        };
-      }
-
-      return { status: 'incorrect', feedback: 'Could not parse answer.' };
-    }
-
-    function getFilteredProblems() {
-      if (state.activeSection === 'All') return PROBLEMS;
-      return PROBLEMS.filter(p => p.section === state.activeSection);
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem('quiz-app-v1-business-math', JSON.stringify({
-          items: state.items,
-          focusMode: state.focusMode,
-          focusIndex: state.focusIndex,
-          activeSection: state.activeSection
-        }));
-      } catch (e) {}
+    function applyTheme(theme) {
+      if (!THEME_COLORS[theme]) theme = "paper";
+      document.documentElement.setAttribute("data-theme", theme);
+      state.theme = theme;
+      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      const meta = document.getElementById("meta-theme");
+      if (meta) meta.setAttribute("content", THEME_COLORS[theme]);
+      document.querySelectorAll("[data-theme-option]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.themeOption === theme));
+      });
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem('quiz-app-v1-business-math');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.items) {
-            Object.keys(parsed.items).forEach(id => {
-              if (state.items[id]) {
-                state.items[id] = parsed.items[id];
-              }
-            });
-            if (parsed.activeSection) state.activeSection = parsed.activeSection;
-            if (typeof parsed.focusMode === 'boolean') state.focusMode = parsed.focusMode;
-            if (typeof parsed.focusIndex === 'number') state.focusIndex = parsed.focusIndex;
-          }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          Object.assign(state, parsed);
         }
-      } catch (e) {}
+      } catch (_) {}
+      if (!state.answers || typeof state.answers !== "object") state.answers = {};
+      if (!state.checked || typeof state.checked !== "object") state.checked = {};
     }
 
-    function updateScoreboard() {
-      let correct = 0;
-      let checked = 0;
-      PROBLEMS.forEach(p => {
-        const st = state.items[p.id].status;
-        if (st === 'correct') {
-          correct += 1;
-          checked += 1;
-        } else if (st === 'incorrect' || st === 'skipped') {
-          checked += 1;
-        }
-      });
-
-      const accuracy = checked > 0 ? Math.round((correct / checked) * 100) : 0;
-      const pct = Math.round((checked / PROBLEMS.length) * 100);
-
-      document.getElementById('score-display').textContent = correct + ' / ' + PROBLEMS.length;
-      document.getElementById('checked-display').textContent = checked + ' / ' + PROBLEMS.length;
-      document.getElementById('accuracy-display').textContent = accuracy + '%';
-      document.getElementById('progress-bar').style.width = pct + '%';
-
+    function saveState() {
       try {
-        localStorage.setItem('quiz_hub_progress_business-math-mid', JSON.stringify({
-          score: accuracy,
-          completed: checked === PROBLEMS.length,
-          updatedAt: Date.now()
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          examSubmitted: state.examSubmitted,
+          currentId: state.currentId,
+          answers: state.answers,
+          checked: state.checked
         }));
-      } catch (e) {}
-
-      // Topic breakdown
-      const breakdownEl = document.getElementById('topic-breakdown');
-      const topicHtml = SECTIONS.slice(1).map(sec => {
-        const list = PROBLEMS.filter(p => p.section === sec);
-        const secCorrect = list.filter(p => state.items[p.id].status === 'correct').length;
-        const secChecked = list.filter(p => state.items[p.id].status !== 'unchecked').length;
-        const secPct = list.length > 0 ? Math.round((secCorrect / list.length) * 100) : 0;
-        return `
-          <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
-            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-              <span class="text-slate-800 dark:text-slate-200">${escapeHtml(sec)}</span>
-              <span class="text-teal-800 dark:text-teal-300">${secCorrect}/${list.length} correct (${secChecked} checked)</span>
-            </div>
-            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-              <div class="h-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-300" style="width: ${secPct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-      breakdownEl.innerHTML = topicHtml;
-    }
-
-    function renderFilters() {
-      const bar = document.getElementById('filter-bar');
-      bar.innerHTML = SECTIONS.map(sec => {
-        const count = sec === 'All' ? PROBLEMS.length : PROBLEMS.filter(p => p.section === sec).length;
-        const active = state.activeSection === sec;
-        const cls = active
-          ? 'bg-teal-800 text-white border-teal-800 dark:bg-teal-600 dark:border-teal-600'
-          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700';
-        return `<button type="button" data-section="${escapeHtml(sec)}" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors ${cls}">${escapeHtml(sec)} (${count})</button>`;
-      }).join('');
-    }
-
-    function getStatusBadge(status) {
-      if (status === 'correct') {
-        return '<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Correct</span>';
-      }
-      if (status === 'incorrect') {
-        return '<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">Incorrect</span>';
-      }
-      if (status === 'skipped') {
-        return '<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Revealed</span>';
-      }
-      return '<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">Unchecked</span>';
-    }
-
-    function getInputBorderClass(status) {
-      if (status === 'correct') return 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30 focus:ring-emerald-500';
-      if (status === 'incorrect') return 'border-rose-500 bg-rose-50/50 dark:bg-rose-950/30 focus:ring-rose-500';
-      if (status === 'skipped') return 'border-amber-500 bg-amber-50/50 dark:bg-amber-950/30 focus:ring-amber-500';
-      return 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 focus:ring-teal-600';
-    }
-
-    function renderCardHtml(p) {
-      const item = state.items[p.id];
-      const stepsHtml = p.steps.map((st, idx) => `
-        <li class="flex gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-teal-800 dark:bg-teal-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">${idx + 1}</span>
-          <span>${escapeHtml(st)}</span>
-        </li>
-      `).join('');
-
-      const feedbackClass =
-        item.status === 'correct'
-          ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200'
-          : item.status === 'incorrect'
-          ? 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200'
-          : 'bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200';
-
-      return `
-        <article data-qid="${p.id}" class="quiz-card bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-md bg-teal-800 text-white dark:bg-teal-700">Problem ${p.id}</span>
-              <span class="text-xs font-semibold text-amber-800 dark:text-amber-400">${escapeHtml(p.topic)}</span>
-            </div>
-            ${getStatusBadge(item.status)}
-          </div>
-
-          <p class="text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed mb-4">
-            ${escapeHtml(p.question)}
-          </p>
-
-          <!-- Answer Box & Grade/Reveal Controls -->
-          <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
-            <div class="flex-1 relative">
-              <label for="ans-input-${p.id}" class="sr-only">Your answer for Problem ${p.id}</label>
-              <input
-                id="ans-input-${p.id}"
-                data-qid="${p.id}"
-                type="text"
-                value="${escapeHtml(item.input)}"
-                placeholder="${escapeHtml(p.placeholder)}"
-                autocomplete="off"
-                class="answer-input w-full px-3.5 py-2.5 text-sm rounded-lg border-2 focus:outline-none focus:ring-2 transition-colors ${getInputBorderClass(item.status)}"
-              />
-            </div>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                data-action="grade-reveal"
-                data-qid="${p.id}"
-                class="px-4 py-2.5 text-sm font-bold rounded-lg bg-teal-800 hover:bg-teal-900 dark:bg-teal-600 dark:hover:bg-teal-700 text-white transition-colors whitespace-nowrap shadow-sm"
-              >
-                ${item.status === 'unchecked' ? 'Grade &amp; Reveal' : 'Re-Check Answer'}
-              </button>
-              ${item.revealed ? `
-                <button
-                  type="button"
-                  data-action="toggle-steps"
-                  data-qid="${p.id}"
-                  class="px-3 py-2.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
-                >
-                  Hide Steps
-                </button>
-              ` : ''}
-            </div>
-          </div>
-          <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Expected format: ${escapeHtml(p.unit_hint)}</p>
-
-          ${item.status !== 'unchecked' ? `
-            <div class="mt-3 px-3.5 py-2.5 rounded-lg border text-sm font-medium ${feedbackClass}">
-              ${escapeHtml(item.feedback)}
-            </div>
-          ` : ''}
-
-          <!-- Revealed Official Answer & Step-by-Step Solution -->
-          ${item.revealed ? `
-            <div class="step-panel mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-700">
-                <span class="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">Step-by-Step Solution</span>
-                <span class="px-2.5 py-1 text-xs font-extrabold rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">
-                  Answer Key: ${escapeHtml(p.answer_display)}
-                </span>
-              </div>
-              <div class="space-y-1.5 mb-3 text-sm">
-                <p class="text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Given:</strong> ${escapeHtml(p.given)}</p>
-                <p class="text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Formula:</strong> <span class="math-pill px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">${escapeHtml(p.formula)}</span></p>
-              </div>
-              <ol class="space-y-2">
-                ${stepsHtml}
-              </ol>
-            </div>
-          ` : ''}
-        </article>
-      `;
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      const focusNav = document.getElementById('focus-nav');
-      const list = getFilteredProblems();
-
-      if (state.focusIndex >= list.length) {
-        state.focusIndex = Math.max(0, list.length - 1);
-      }
-
-      if (state.focusMode && list.length > 0) {
-        focusNav.classList.remove('hidden');
-        document.getElementById('focus-counter').textContent = 'Question ' + (state.focusIndex + 1) + ' of ' + list.length + ' (Problem #' + list[state.focusIndex].id + ')';
-        document.getElementById('prev-q-btn').disabled = state.focusIndex === 0;
-        document.getElementById('next-q-btn').disabled = state.focusIndex >= list.length - 1;
-        container.innerHTML = renderCardHtml(list[state.focusIndex]);
-      } else {
-        focusNav.classList.add('hidden');
-        container.innerHTML = list.map(renderCardHtml).join('');
-      }
-
-      updateScoreboard();
-    }
-
-    function handleGradeAndReveal(qid) {
-      const problem = PROBLEMS.find(p => p.id === qid);
-      if (!problem) return;
-      const inputEl = document.getElementById('ans-input-' + qid);
-      if (inputEl) {
-        state.items[qid].input = inputEl.value;
-      }
-      const res = gradeAnswer(problem, state.items[qid].input);
-      state.items[qid].status = res.status;
-      state.items[qid].feedback = res.feedback;
-      state.items[qid].revealed = true;
-      saveState();
-      renderQuiz();
-    }
-
-    function applyTheme() {
-      const root = document.documentElement;
-      const btn = document.getElementById('theme-toggle-btn');
-      if (state.darkMode) {
-        root.classList.add('dark');
-        btn.textContent = 'Light Mode';
-      } else {
-        root.classList.remove('dark');
-        btn.textContent = 'Dark Mode';
-      }
-    }
-
-    // Event Delegation for Quiz Container
-    const quizContainer = document.getElementById('quiz-container');
-    quizContainer.addEventListener('input', e => {
-      const target = e.target;
-      if (target && target.classList.contains('answer-input')) {
-        const qid = Number(target.dataset.qid);
-        if (state.items[qid]) {
-          state.items[qid].input = target.value;
-          saveState();
-        }
-      }
-    });
-
-    quizContainer.addEventListener('keydown', e => {
-      const target = e.target;
-      if (target && target.classList.contains('answer-input') && e.key === 'Enter') {
-        e.preventDefault();
-        handleGradeAndReveal(Number(target.dataset.qid));
-      }
-    });
-
-    quizContainer.addEventListener('click', e => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const qid = Number(btn.dataset.qid);
-      const action = btn.dataset.action;
-      if (action === 'grade-reveal') {
-        handleGradeAndReveal(qid);
-      } else if (action === 'toggle-steps') {
-        state.items[qid].revealed = !state.items[qid].revealed;
-        saveState();
-        renderQuiz();
-      }
-    });
-
-    // Filter Bar Delegation
-    document.getElementById('filter-bar').addEventListener('click', e => {
-      const pill = e.target.closest('button.filter-pill');
-      if (!pill) return;
-      state.activeSection = pill.dataset.section;
-      state.focusIndex = 0;
-      saveState();
-      renderFilters();
-      renderQuiz();
-    });
-
-    // Top Controls
-    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-      state.darkMode = !state.darkMode;
-      applyTheme();
-      try {
-        localStorage.setItem('unit1_quiz_dark', state.darkMode ? '1' : '0');
-        localStorage.setItem('color-scheme', state.darkMode ? 'dark' : 'light');
-      } catch (err) {}
-    });
-
-    document.getElementById('view-mode-btn').addEventListener('click', () => {
-      state.focusMode = !state.focusMode;
-      document.getElementById('view-mode-btn').textContent = state.focusMode ? 'Show All 20' : 'Focus Mode';
-      saveState();
-      renderQuiz();
-    });
-
-    document.getElementById('prev-q-btn').addEventListener('click', () => {
-      if (state.focusIndex > 0) {
-        state.focusIndex -= 1;
-        saveState();
-        renderQuiz();
-      }
-    });
-
-    document.getElementById('next-q-btn').addEventListener('click', () => {
-      const list = getFilteredProblems();
-      if (state.focusIndex < list.length - 1) {
-        state.focusIndex += 1;
-        saveState();
-        renderQuiz();
-      }
-    });
-
-    document.getElementById('grade-all-btn').addEventListener('click', () => {
-      PROBLEMS.forEach(p => {
-        const inputEl = document.getElementById('ans-input-' + p.id);
-        if (inputEl) {
-          state.items[p.id].input = inputEl.value;
-        }
-        const res = gradeAnswer(p, state.items[p.id].input);
-        state.items[p.id].status = res.status;
-        state.items[p.id].feedback = res.feedback;
-        state.items[p.id].revealed = true;
-      });
-      saveState();
-      renderQuiz();
-    });
-
-    document.getElementById('reset-all-btn').addEventListener('click', () => {
-      document.getElementById('reset-confirm-bar').classList.remove('hidden');
-    });
-
-    document.getElementById('confirm-reset-no').addEventListener('click', () => {
-      document.getElementById('reset-confirm-bar').classList.add('hidden');
-    });
-
-    document.getElementById('confirm-reset-yes').addEventListener('click', () => {
-      PROBLEMS.forEach(p => {
-        state.items[p.id] = {
-          input: '',
-          status: 'unchecked',
-          revealed: false,
-          feedback: ''
-        };
-      });
-      try {
-        localStorage.removeItem('quiz_hub_progress_business-math-mid');
-        localStorage.removeItem('quiz-app-v1-business-math');
-      } catch (e) {}
-      document.getElementById('reset-confirm-bar').classList.add('hidden');
-      saveState();
-      renderQuiz();
-    });
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      try {
-        navigator.serviceWorker.register('../../sw.js').then(function () {
-          if (typeof caches !== 'undefined') {
-            caches.open('quiz-hub-v1').then(function (cache) {
-              cache.add(location.href).catch(function () {});
-            }).catch(function () {});
+        let totalSub = 0, correctSub = 0, answeredSub = 0;
+        for (const q of QUESTIONS) {
+          for (let i = 0; i < q.items.length; i++) {
+            totalSub++;
+            if (state.answers[q.id] && state.answers[q.id][i] !== undefined && state.answers[q.id][i] !== '') answeredSub++;
+            if (isItemCorrect(q.id, i, q.items[i])) correctSub++;
           }
-        }).catch(function () {});
-      } catch (e) {}
+        }
+        const pct = totalSub > 0 ? Math.round((correctSub / totalSub) * 100) : 0;
+        const isComplete = Boolean(state.examSubmitted) || (totalSub > 0 && answeredSub === totalSub);
+        const progressData = JSON.stringify({
+          score: pct,
+          completed: isComplete,
+          timestamp: Date.now()
+        });
+        localStorage.setItem('quiz_hub_progress_business-math-mid', progressData);
+        localStorage.setItem('quiz_hub_progress_linear-equations-break-even', progressData);
+      } catch (_) {}
     }
 
-    // Init
-    try {
-      var hubScheme = localStorage.getItem('color-scheme');
-      if (hubScheme === 'dark' || (hubScheme !== 'light' && localStorage.getItem('unit1_quiz_dark') === '1') || (hubScheme !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        state.darkMode = true;
+    function parseNumericInput(val) {
+      if (val === undefined || val === null) return NaN;
+      const cleaned = String(val).replace(/br\.?/gi, "").replace(/[,\s%$]/g, "").trim();
+      if (cleaned === "") return NaN;
+      return Number(cleaned);
+    }
+
+    function isItemAnswered(qId, idx, item) {
+      const qAns = state.answers[qId];
+      if (!qAns) return false;
+      const val = qAns[idx];
+      if (item.type === "checkbox") return Array.isArray(val) && val.length > 0;
+      return val !== undefined && String(val).trim() !== "";
+    }
+
+    function isItemCorrect(qId, idx, item) {
+      const qAns = state.answers[qId];
+      if (!qAns) return false;
+      const val = qAns[idx];
+      if (item.type === "number") {
+        const num = parseNumericInput(val);
+        if (Number.isNaN(num)) return false;
+        const tol = item.tolerance !== undefined ? item.tolerance : 0.01;
+        return Math.abs(num - item.answer) <= tol;
       }
-    } catch (err) {}
-    applyTheme();
+      if (item.type === "radio") return val === item.answer;
+      if (item.type === "checkbox") {
+        if (!Array.isArray(val)) return false;
+        const expected = [...item.answer].sort();
+        const actual = [...val].sort();
+        return expected.length === actual.length && expected.every((v, i) => v === actual[i]);
+      }
+      return false;
+    }
+
+    function getQuestionStatus(q) {
+      const answeredCount = q.items.filter((item, i) => isItemAnswered(q.id, i, item)).length;
+      const isGraded = state.mode === "study" ? Boolean(state.checked[q.id]) : state.examSubmitted;
+
+      if (!isGraded) return answeredCount > 0 ? "answered" : "unanswered";
+      const correctCount = q.items.filter((item, i) => isItemCorrect(q.id, i, item)).length;
+      if (correctCount === q.items.length) return "correct";
+      if (correctCount > 0) return "partial";
+      return "incorrect";
+    }
+
+    function getFilteredQuestions() {
+      if (state.filterPart === "ALL") return QUESTIONS;
+      return QUESTIONS.filter((q) => q.part === state.filterPart);
+    }
+
+    function formatCorrectAnswer(item) {
+      if (item.type === "number") {
+        const formatted = Number(item.answer).toLocaleString("en-US");
+        return `${item.prefix ? item.prefix + " " : ""}${formatted}${item.suffix ? " " + item.suffix : ""}`;
+      }
+      if (item.type === "checkbox") return item.answer.join("; ");
+      return item.answer;
+    }
+
+    function announce(message) {
+      const el = document.getElementById("live-region");
+      if (!el) return;
+      el.textContent = "";
+      window.setTimeout(() => { el.textContent = message; }, 40);
+    }
+
+    function updateStats() {
+      const totalQ = QUESTIONS.length;
+      let answeredQ = 0;
+      let totalSub = 0;
+      let gradedCorrectSub = 0;
+
+      for (const q of QUESTIONS) {
+        const hasAny = q.items.some((item, i) => isItemAnswered(q.id, i, item));
+        if (hasAny) answeredQ++;
+        totalSub += q.items.length;
+
+        const isGraded = state.mode === "study" ? Boolean(state.checked[q.id]) : state.examSubmitted;
+        if (isGraded) {
+          for (let i = 0; i < q.items.length; i++) {
+            if (isItemCorrect(q.id, i, q.items[i])) gradedCorrectSub++;
+          }
+        }
+      }
+
+      const pct = Math.round((answeredQ / totalQ) * 100);
+
+      document.getElementById("stat-answered").textContent = `${answeredQ} / ${totalQ}`;
+      document.getElementById("progress-pct").textContent = `${pct}%`;
+
+      const track = document.getElementById("progress-track");
+      track.setAttribute("aria-valuemax", String(totalQ));
+      track.setAttribute("aria-valuenow", String(answeredQ));
+      track.setAttribute("aria-valuetext", `${answeredQ} of ${totalQ} problems answered`);
+
+      document.getElementById("stat-score").textContent =
+        state.mode === "exam" && !state.examSubmitted
+          ? "Hidden"
+          : `${gradedCorrectSub} / ${totalSub}`;
+
+      document.getElementById("stat-mode").textContent =
+        state.mode === "study"
+          ? "Study"
+          : state.examSubmitted
+          ? "Exam · graded"
+          : "Exam · blind";
+
+      const pctWidth = `${pct}%`;
+      document.getElementById("progress-fill").style.width = pctWidth;
+
+      document.getElementById("mode-study").setAttribute("aria-pressed", String(state.mode === "study"));
+      document.getElementById("mode-exam").setAttribute("aria-pressed", String(state.mode === "exam"));
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById("q-grid");
+      grid.innerHTML = "";
+      const list = getFilteredQuestions();
+      let answeredInList = 0;
+
+      for (const q of list) {
+        if (q.items.some((item, i) => isItemAnswered(q.id, i, item))) answeredInList++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-nav-btn";
+        const status = getQuestionStatus(q);
+        if (status !== "unanswered") btn.classList.add(`status-${status}`);
+        if (state.view === "question" && q.id === state.currentId) {
+          btn.setAttribute("aria-current", "step");
+        }
+        btn.textContent = q.id;
+        btn.title = `Problem ${q.id}: ${q.title}`;
+        btn.setAttribute("aria-label", `Problem ${q.id}: ${q.title} (${status})`);
+        btn.addEventListener("click", () => {
+          state.view = "question";
+          state.currentId = q.id;
+          saveState();
+          renderAll();
+          focusStageTitle();
+        });
+        grid.appendChild(btn);
+      }
+
+      document.getElementById("nav-count").textContent = `${answeredInList} / ${list.length}`;
+    }
+
+    function focusStageTitle() {
+      const title = document.querySelector("#main-stage .q-title");
+      if (title) title.focus({ preventScroll: false });
+    }
+
+    function clearGradingUI() {
+      document.querySelectorAll("#main-stage .item").forEach((el) => {
+        el.classList.remove("is-correct", "is-incorrect");
+      });
+      document.querySelectorAll("#main-stage .item-feedback").forEach((el) => el.remove());
+      const status = document.getElementById("q-status");
+      if (status) status.remove();
+    }
+
+    function onAnswerEdit(qId) {
+      if (state.checked[qId]) {
+        delete state.checked[qId];
+        clearGradingUI();
+      }
+      saveState();
+      updateStats();
+      renderNavigator();
+    }
+
+    function buildInteractiveChart() {
+      const maxQ = 1000;
+      const maxY = 200000;
+      const left = 62;
+      const right = 598;
+      const top = 24;
+      const bottom = 246;
+
+      const xOf = (q) => left + (q / maxQ) * (right - left);
+      const yOf = (v) => bottom - (v / maxY) * (bottom - top);
+
+      const q0 = Math.min(maxQ, Math.max(0, Number(state.chartQ) || 0));
+      const tr0 = 200 * q0;
+      const tc0 = 120 * q0 + 45000;
+      const diff0 = tr0 - tc0;
+
+      const gridValues = [0, 50000, 100000, 150000, 200000];
+      const gridMarkup = gridValues.map((v) => `
+        <line class="chart-grid" x1="${left}" y1="${yOf(v)}" x2="${right}" y2="${yOf(v)}" />
+        <text class="chart-tick" x="${left - 10}" y="${yOf(v) + 3.5}" text-anchor="end">${v === 0 ? "0" : (v / 1000) + "k"}</text>
+      `).join("");
+
+      const xTicks = [0, 250, 500, 750, 1000].map((q) => `
+        <line class="chart-grid" x1="${xOf(q)}" y1="${bottom}" x2="${xOf(q)}" y2="${bottom + 4}" />
+        <text class="chart-tick" x="${xOf(q)}" y="${bottom + 17}" text-anchor="middle">${q.toLocaleString("en-US")}</text>
+      `).join("");
+
+      const beX = xOf(562.5);
+      const beY = yOf(112500);
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "chart-box";
+      wrapper.innerHTML = `
+        <div class="chart-head">
+          <p class="chart-title">Break-even explorer</p>
+          <div class="chart-legend" aria-hidden="true">
+            <span class="legend-chip" style="--c:var(--chart-tr)"><i></i>Revenue</span>
+            <span class="legend-chip" style="--c:var(--chart-tc)"><i></i>Total cost</span>
+            <span class="legend-chip" style="--c:var(--chart-tfc)"><i></i>Fixed cost</span>
+          </div>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 620 300" role="img" aria-labelledby="chart-title chart-desc">
+          <title id="chart-title">Shoe factory break-even graph</title>
+          <desc id="chart-desc">Total revenue starts at zero and rises by 200 birr per pair. Total cost starts at 45,000 birr and rises by 120 birr per pair. They cross at 562.5 pairs and 112,500 birr.</desc>
+          ${gridMarkup}
+          ${xTicks}
+          <polygon class="loss-region" points="${xOf(0)},${yOf(0)} ${xOf(0)},${yOf(45000)} ${beX},${beY}" />
+          <polygon class="profit-region" points="${beX},${beY} ${xOf(1000)},${yOf(200000)} ${xOf(1000)},${yOf(165000)}" />
+          <line class="chart-axis" x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}" />
+          <line class="chart-axis" x1="${left}" y1="${bottom}" x2="${left}" y2="${top}" />
+          <text class="chart-axis-title" x="${left - 10}" y="${top - 8}" text-anchor="end">Br.</text>
+          <text class="chart-axis-title" x="${(left + right) / 2}" y="290" text-anchor="middle">Quantity (pairs)</text>
+          <line class="line-tfc" x1="${xOf(0)}" y1="${yOf(45000)}" x2="${xOf(1000)}" y2="${yOf(45000)}" />
+          <line class="line-tc" x1="${xOf(0)}" y1="${yOf(45000)}" x2="${xOf(1000)}" y2="${yOf(165000)}" />
+          <line class="line-tr" x1="${xOf(0)}" y1="${yOf(0)}" x2="${xOf(1000)}" y2="${yOf(200000)}" />
+          <text class="line-label tfc" x="${right - 2}" y="${yOf(45000) - 7}" text-anchor="end">TFC</text>
+          <text class="line-label tc" x="${right - 2}" y="${yOf(165000) - 7}" text-anchor="end">TC</text>
+          <text class="line-label tr" x="${right - 2}" y="${yOf(200000) + 13}" text-anchor="end">TR</text>
+          <line class="bep-guide" x1="${beX}" y1="${beY}" x2="${beX}" y2="${bottom}" />
+          <line class="bep-guide" x1="${left}" y1="${beY}" x2="${beX}" y2="${beY}" />
+          <circle class="bep-dot" cx="${beX}" cy="${beY}" r="4.5" />
+          <text class="bep-label" x="${beX - 10}" y="${beY - 12}" text-anchor="end">BEP · 562.5 · Br. 112.5k</text>
+          <text class="region-label loss" x="${xOf(150)}" y="${yOf(26000)}" text-anchor="middle">Loss</text>
+          <text class="region-label profit" x="${xOf(800)}" y="${yOf(140000)}" text-anchor="middle">Profit</text>
+          <line class="marker" id="chart-marker" x1="${xOf(q0)}" y1="${top}" x2="${xOf(q0)}" y2="${bottom}" />
+          <circle class="dot-tr" id="chart-dot-tr" cx="${xOf(q0)}" cy="${yOf(tr0)}" r="4" />
+          <circle class="dot-tc" id="chart-dot-tc" cx="${xOf(q0)}" cy="${yOf(tc0)}" r="4" />
+        </svg>
+        <div class="slider-row">
+          <label for="chart-q-slider">Output</label>
+          <input class="slider" type="range" id="chart-q-slider" min="0" max="1000" step="1" value="${q0}" />
+          <output class="slider-out" id="chart-q-out" for="chart-q-slider">${q0.toLocaleString("en-US")} pairs</output>
+        </div>
+        <div class="readout" id="chart-readout">
+          <span class="readout-item"><span>TR</span><strong id="ro-tr">Br. ${tr0.toLocaleString("en-US")}</strong></span>
+          <span class="readout-item"><span>TC</span><strong id="ro-tc">Br. ${tc0.toLocaleString("en-US")}</strong></span>
+          <span class="readout-item ${diff0 >= 0 ? "is-profit" : "is-loss"}" id="ro-profit">
+            <span>${diff0 >= 0 ? "Profit" : "Loss"}</span><strong>Br. ${Math.abs(diff0).toLocaleString("en-US")}</strong>
+          </span>
+        </div>
+      `;
+
+      const marker = wrapper.querySelector("#chart-marker");
+      const dotTr = wrapper.querySelector("#chart-dot-tr");
+      const dotTc = wrapper.querySelector("#chart-dot-tc");
+      const slider = wrapper.querySelector("#chart-q-slider");
+      const qOut = wrapper.querySelector("#chart-q-out");
+      const roTr = wrapper.querySelector("#ro-tr");
+      const roTc = wrapper.querySelector("#ro-tc");
+      const roProfit = wrapper.querySelector("#ro-profit");
+
+      const update = (q) => {
+        const tr = 200 * q;
+        const tc = 120 * q + 45000;
+        const diff = tr - tc;
+        const x = xOf(q);
+
+        marker.setAttribute("x1", x);
+        marker.setAttribute("x2", x);
+        dotTr.setAttribute("cx", x);
+        dotTr.setAttribute("cy", yOf(tr));
+        dotTc.setAttribute("cx", x);
+        dotTc.setAttribute("cy", yOf(tc));
+
+        qOut.textContent = `${q.toLocaleString("en-US")} pairs`;
+        roTr.textContent = `Br. ${tr.toLocaleString("en-US")}`;
+        roTc.textContent = `Br. ${tc.toLocaleString("en-US")}`;
+        roProfit.classList.toggle("is-profit", diff >= 0);
+        roProfit.classList.toggle("is-loss", diff < 0);
+        roProfit.querySelector("span").textContent = diff >= 0 ? "Profit" : "Loss";
+        roProfit.querySelector("strong").textContent = `Br. ${Math.abs(diff).toLocaleString("en-US")}`;
+        slider.setAttribute("aria-valuetext", `${q} pairs: revenue ${tr}, cost ${tc}, ${diff >= 0 ? "profit" : "loss"} ${Math.abs(diff)} birr`);
+      };
+
+      slider.addEventListener("input", (e) => {
+        state.chartQ = Number(e.target.value);
+        update(state.chartQ);
+      });
+
+      update(q0);
+      return wrapper;
+    }
+
+    function renderQuestionView(stage) {
+      const filtered = getFilteredQuestions();
+      let q = filtered.find((item) => item.id === state.currentId);
+      if (!q && filtered.length > 0) {
+        q = filtered[0];
+        state.currentId = q.id;
+      }
+      if (!q) {
+        stage.innerHTML = `<div class="notice">No problems match this filter.</div>`;
+        return;
+      }
+
+      const idxInFilter = filtered.findIndex((item) => item.id === q.id);
+      const isGraded = state.mode === "study" ? Boolean(state.checked[q.id]) : state.examSubmitted;
+      const status = getQuestionStatus(q);
+
+      stage.innerHTML = "";
+
+      const meta = document.createElement("div");
+      meta.className = "q-meta";
+      meta.innerHTML = `
+        <span class="part-badge">${PART_LABELS[q.part]}</span>
+        ${isGraded ? `<span class="q-status ${status}" id="q-status">${STATUS_LABELS[status]}</span>` : ""}
+        <span class="q-number">Problem ${q.id} of ${QUESTIONS.length}</span>
+      `;
+      stage.appendChild(meta);
+
+      const title = document.createElement("h2");
+      title.className = "q-title";
+      title.tabIndex = -1;
+      title.textContent = `${q.id}. ${q.title}`;
+      stage.appendChild(title);
+
+      const prompt = document.createElement("p");
+      prompt.className = "q-prompt";
+      prompt.textContent = q.prompt;
+      stage.appendChild(prompt);
+
+      if (q.hasChart) stage.appendChild(buildInteractiveChart());
+
+      const form = document.createElement("form");
+      form.noValidate = true;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (state.mode !== "study") return;
+        state.checked[q.id] = true;
+        saveState();
+        renderAll();
+        const correctCount = q.items.filter((item, i) => isItemCorrect(q.id, i, item)).length;
+        announce(`Checked. ${correctCount} of ${q.items.length} correct.`);
+        const btn = document.getElementById("btn-check");
+        if (btn) btn.focus({ preventScroll: true });
+      });
+
+      q.items.forEach((item, i) => {
+        const box = document.createElement("div");
+        box.className = "item";
+        box.dataset.itemIndex = String(i);
+        if (isGraded) box.classList.add(isItemCorrect(q.id, i, item) ? "is-correct" : "is-incorrect");
+
+        const qAns = state.answers[q.id] || {};
+        const currentVal = qAns[i];
+        const labelId = `q${q.id}-i${i}-label`;
+
+        if (item.type === "number") {
+          const inputId = `q${q.id}-item${i}`;
+          const label = document.createElement("label");
+          label.className = "item-label";
+          label.id = labelId;
+          label.htmlFor = inputId;
+          label.textContent = item.label;
+          box.appendChild(label);
+
+          const wrap = document.createElement("div");
+          wrap.className = "field";
+
+          if (item.prefix) {
+            const pre = document.createElement("span");
+            pre.className = "affix";
+            pre.textContent = item.prefix;
+            wrap.appendChild(pre);
+          }
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.inputMode = "decimal";
+          input.id = inputId;
+          input.className = "field-input";
+          input.placeholder = "Enter a number";
+          input.value = currentVal !== undefined ? currentVal : "";
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.setAttribute("aria-labelledby", labelId);
+          input.addEventListener("input", (e) => {
+            if (!state.answers[q.id]) state.answers[q.id] = {};
+            state.answers[q.id][i] = e.target.value;
+            onAnswerEdit(q.id);
+          });
+          wrap.appendChild(input);
+
+          if (item.suffix) {
+            const suf = document.createElement("span");
+            suf.className = "affix";
+            suf.textContent = item.suffix;
+            wrap.appendChild(suf);
+          }
+
+          box.appendChild(wrap);
+        } else if (item.type === "radio" || item.type === "checkbox") {
+          const legend = document.createElement("div");
+          legend.className = "item-label";
+          legend.id = labelId;
+          legend.textContent = item.label;
+          box.appendChild(legend);
+
+          const list = document.createElement("div");
+          list.className = "choices";
+          list.setAttribute("role", item.type === "radio" ? "radiogroup" : "group");
+          list.setAttribute("aria-labelledby", labelId);
+
+          item.options.forEach((opt) => {
+            const optLabel = document.createElement("label");
+            optLabel.className = "choice";
+            optLabel.dataset.type = item.type;
+
+            const input = document.createElement("input");
+            input.type = item.type;
+            input.name = `q${q.id}-item${i}`;
+            input.value = opt;
+
+            if (item.type === "radio") {
+              input.checked = currentVal === opt;
+            } else {
+              input.checked = Array.isArray(currentVal) && currentVal.includes(opt);
+            }
+
+            input.addEventListener("change", () => {
+              if (!state.answers[q.id]) state.answers[q.id] = {};
+              if (item.type === "radio") {
+                state.answers[q.id][i] = opt;
+              } else {
+                const prev = Array.isArray(state.answers[q.id][i]) ? [...state.answers[q.id][i]] : [];
+                if (input.checked) {
+                  if (!prev.includes(opt)) prev.push(opt);
+                } else {
+                  const pos = prev.indexOf(opt);
+                  if (pos !== -1) prev.splice(pos, 1);
+                }
+                state.answers[q.id][i] = prev;
+              }
+              onAnswerEdit(q.id);
+            });
+
+            const control = document.createElement("span");
+            control.className = "control";
+            control.setAttribute("aria-hidden", "true");
+
+            const text = document.createElement("span");
+            text.className = "choice-text";
+            text.textContent = opt;
+
+            optLabel.appendChild(input);
+            optLabel.appendChild(control);
+            optLabel.appendChild(text);
+            list.appendChild(optLabel);
+          });
+
+          box.appendChild(list);
+        }
+
+        if (isGraded) {
+          const correct = isItemCorrect(q.id, i, item);
+          const fb = document.createElement("div");
+          fb.className = `item-feedback ${correct ? "correct" : "incorrect"}`;
+          if (correct) {
+            fb.innerHTML = `
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Correct</span>
+            `;
+          } else {
+            fb.innerHTML = `
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              <span>Expected: <strong></strong></span>
+            `;
+            fb.querySelector("strong").textContent = formatCorrectAnswer(item);
+          }
+          box.appendChild(fb);
+        }
+
+        form.appendChild(box);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const leftGroup = document.createElement("div");
+      leftGroup.className = "actions-group";
+
+      if (state.mode === "study") {
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "submit";
+        checkBtn.className = "btn btn-primary";
+        checkBtn.id = "btn-check";
+        checkBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Check answers
+        `;
+        leftGroup.appendChild(checkBtn);
+
+        const hintBtn = document.createElement("button");
+        hintBtn.type = "button";
+        hintBtn.className = "btn";
+        hintBtn.id = "btn-hint";
+        hintBtn.textContent = state.showHint[q.id] ? "Hide hint" : "Hint";
+        hintBtn.setAttribute("aria-expanded", String(Boolean(state.showHint[q.id])));
+        hintBtn.addEventListener("click", () => {
+          state.showHint[q.id] = !state.showHint[q.id];
+          renderMainStage();
+          const fresh = document.getElementById("btn-hint");
+          if (fresh) fresh.focus({ preventScroll: true });
+        });
+        leftGroup.appendChild(hintBtn);
+
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "btn";
+        solBtn.id = "btn-solution";
+        solBtn.textContent = state.showSolution[q.id] ? "Hide solution" : "Worked solution";
+        solBtn.setAttribute("aria-expanded", String(Boolean(state.showSolution[q.id])));
+        solBtn.addEventListener("click", () => {
+          state.showSolution[q.id] = !state.showSolution[q.id];
+          renderMainStage();
+          const fresh = document.getElementById("btn-solution");
+          if (fresh) fresh.focus({ preventScroll: true });
+        });
+        leftGroup.appendChild(solBtn);
+      } else if (!state.examSubmitted) {
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "btn btn-primary";
+        submitBtn.textContent = "Submit full exam";
+        submitBtn.addEventListener("click", () => {
+          state.examSubmitted = true;
+          state.view = "summary";
+          saveState();
+          renderAll();
+          announce("Exam submitted. Score summary shown.");
+        });
+        leftGroup.appendChild(submitBtn);
+      } else {
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "btn";
+        solBtn.id = "btn-solution";
+        solBtn.textContent = state.showSolution[q.id] ? "Hide solution" : "Worked solution";
+        solBtn.setAttribute("aria-expanded", String(Boolean(state.showSolution[q.id])));
+        solBtn.addEventListener("click", () => {
+          state.showSolution[q.id] = !state.showSolution[q.id];
+          renderMainStage();
+          const fresh = document.getElementById("btn-solution");
+          if (fresh) fresh.focus({ preventScroll: true });
+        });
+        leftGroup.appendChild(solBtn);
+      }
+
+      const rightGroup = document.createElement("div");
+      rightGroup.className = "actions-group";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "btn";
+      prevBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Previous
+      `;
+      prevBtn.disabled = idxInFilter <= 0;
+      prevBtn.addEventListener("click", () => {
+        if (idxInFilter > 0) {
+          state.currentId = filtered[idxInFilter - 1].id;
+          saveState();
+          renderAll();
+          focusStageTitle();
+        }
+      });
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "btn";
+      nextBtn.innerHTML = `
+        Next
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      `;
+      nextBtn.disabled = idxInFilter >= filtered.length - 1;
+      nextBtn.addEventListener("click", () => {
+        if (idxInFilter < filtered.length - 1) {
+          state.currentId = filtered[idxInFilter + 1].id;
+          saveState();
+          renderAll();
+          focusStageTitle();
+        }
+      });
+
+      rightGroup.appendChild(prevBtn);
+      rightGroup.appendChild(nextBtn);
+      actions.appendChild(leftGroup);
+      actions.appendChild(rightGroup);
+      form.appendChild(actions);
+      stage.appendChild(form);
+
+      if (state.mode === "study" && state.showHint[q.id]) {
+        const hintDiv = document.createElement("div");
+        hintDiv.className = "drawer drawer-hint";
+        hintDiv.innerHTML = `<strong>Hint:</strong> <span></span>`;
+        hintDiv.querySelector("span").textContent = q.hint;
+        stage.appendChild(hintDiv);
+      }
+
+      if ((state.mode === "study" || state.examSubmitted) && state.showSolution[q.id]) {
+        const solDiv = document.createElement("div");
+        solDiv.className = "drawer drawer-solution";
+        const heading = document.createElement("h3");
+        heading.textContent = "Worked solution";
+        const list = document.createElement("ol");
+        q.solution.forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          list.appendChild(li);
+        });
+        solDiv.appendChild(heading);
+        solDiv.appendChild(list);
+        stage.appendChild(solDiv);
+      }
+
+      announce(`Problem ${q.id} of ${QUESTIONS.length}: ${q.title}`);
+    }
+
+    function renderSummaryView(stage) {
+      let totalSub = 0;
+      let correctSub = 0;
+      let gradedSub = 0;
+      const partStats = { A: { c: 0, t: 0 }, B: { c: 0, t: 0 }, C: { c: 0, t: 0 }, D: { c: 0, t: 0 } };
+      const showResults = state.mode === "study" || state.examSubmitted;
+
+      for (const q of QUESTIONS) {
+        const graded = state.mode === "study" ? Boolean(state.checked[q.id]) : state.examSubmitted;
+        for (let i = 0; i < q.items.length; i++) {
+          totalSub++;
+          partStats[q.part].t++;
+          if (graded) {
+            gradedSub++;
+            if (isItemCorrect(q.id, i, q.items[i])) {
+              correctSub++;
+              partStats[q.part].c++;
+            }
+          }
+        }
+      }
+
+      const pct = totalSub > 0 ? Math.round((correctSub / totalSub) * 100) : 0;
+
+      stage.innerHTML = `
+        <div class="q-meta">
+          <span class="part-badge">Performance breakdown</span>
+          <button type="button" class="btn btn-sm summary-back" id="btn-back-to-quiz">Back to problem ${state.currentId}</button>
+        </div>
+        <h2 class="q-title summary-title" tabindex="-1">Score summary</h2>
+        ${
+          !showResults
+            ? `<div class="notice">You are in <strong>exam mode</strong>. Your score and worked solutions appear after you submit the full exam.</div>
+               <button type="button" class="btn btn-primary" id="btn-submit-from-summary">Submit full exam now</button>`
+            : `
+              <div class="summary-hero">
+                <div class="summary-score">
+                  <span class="big">${correctSub}</span>
+                  <span class="of">/ ${totalSub}</span>
+                  <span class="pct">${pct}%</span>
+                </div>
+                <p class="summary-note">${
+                  state.mode === "study" && gradedSub < totalSub
+                    ? `Based on ${gradedSub} checked sub-parts. Check the remaining problems to complete your score.`
+                    : "All sub-parts graded. Review any problem from the table below."
+                }</p>
+              </div>
+              <div class="part-grid">
+                ${["A", "B", "C", "D"].map((part) => {
+                  const p = partStats[part];
+                  const partPct = p.t ? Math.round((p.c / p.t) * 100) : 0;
+                  return `
+                    <div class="part-card" data-part="${part}">
+                      <h3>${PART_LABELS[part]}</h3>
+                      <div class="part-score">${p.c} / ${p.t}</div>
+                      <div class="mini-track" role="progressbar" aria-valuemin="0" aria-valuemax="${p.t}" aria-valuenow="${p.c}" aria-label="${PART_NAMES[part]} score">
+                        <div class="mini-fill" style="width:${partPct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              <div class="table-wrap">
+                <table class="summary-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Problem</th>
+                      <th scope="col">Part</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="summary-rows"></tbody>
+                </table>
+              </div>
+            `
+        }
+      `;
+
+      const backBtn = document.getElementById("btn-back-to-quiz");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          state.view = "question";
+          renderAll();
+          focusStageTitle();
+        });
+      }
+
+      const submitBtn = document.getElementById("btn-submit-from-summary");
+      if (submitBtn) {
+        submitBtn.addEventListener("click", () => {
+          state.examSubmitted = true;
+          saveState();
+          renderAll();
+          announce("Exam submitted. Score summary shown.");
+        });
+      }
+
+      const tbody = document.getElementById("summary-rows");
+      if (tbody) {
+        for (const q of QUESTIONS) {
+          const status = getQuestionStatus(q);
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class="num">${q.id}</td>
+            <td>${q.title}</td>
+            <td>Part ${q.part}</td>
+            <td><span class="status-chip ${status}">${STATUS_LABELS[status]}</span></td>
+            <td><button type="button" class="btn btn-sm" data-jump="${q.id}">Review</button></td>
+          `;
+          tr.querySelector("[data-jump]").addEventListener("click", () => {
+            state.view = "question";
+            state.filterPart = "ALL";
+            state.currentId = q.id;
+            updateFilterPills();
+            renderAll();
+            focusStageTitle();
+          });
+          tbody.appendChild(tr);
+        }
+      }
+
+      announce(`Score summary. ${correctSub} of ${totalSub} sub-parts correct.`);
+    }
+
+    function renderMainStage() {
+      const stage = document.getElementById("main-stage");
+      if (state.view === "summary") {
+        renderSummaryView(stage);
+      } else {
+        renderQuestionView(stage);
+      }
+    }
+
+    function updateFilterPills() {
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.setAttribute("aria-pressed", String(pill.dataset.part === state.filterPart));
+      });
+    }
+
+    function renderAll() {
+      updateStats();
+      renderNavigator();
+      renderMainStage();
+      updateFilterPills();
+      const summaryBtn = document.getElementById("btn-summary");
+      const summaryLabel = document.getElementById("summary-btn-label");
+      const isSummary = state.view === "summary";
+      if (summaryBtn) {
+        summaryBtn.setAttribute("aria-pressed", String(isSummary));
+        summaryBtn.setAttribute("aria-label", isSummary ? "Back to quiz" : "Score summary");
+      }
+      if (summaryLabel) summaryLabel.textContent = isSummary ? "Back to quiz" : "Score summary";
+    }
+
+    document.querySelectorAll("[data-theme-option]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.themeOption);
+        announce(`${btn.title} theme applied.`);
+      });
+    });
+
+    document.getElementById("mode-study").addEventListener("click", () => {
+      state.mode = "study";
+      saveState();
+      renderAll();
+      focusStageTitle();
+    });
+
+    document.getElementById("mode-exam").addEventListener("click", () => {
+      state.mode = "exam";
+      saveState();
+      renderAll();
+      focusStageTitle();
+    });
+
+    document.getElementById("btn-summary").addEventListener("click", () => {
+      state.view = state.view === "summary" ? "question" : "summary";
+      renderAll();
+      const heading = document.querySelector("#main-stage .q-title");
+      if (heading) heading.focus({ preventScroll: false });
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (!window.confirm("Reset all saved answers and progress?")) return;
+      state.answers = {};
+      state.checked = {};
+      state.showHint = {};
+      state.showSolution = {};
+      state.examSubmitted = false;
+      state.view = "question";
+      state.currentId = 1;
+      state.filterPart = "ALL";
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem('quiz_hub_progress_business-math-mid');
+        localStorage.removeItem('quiz_hub_progress_linear-equations-break-even');
+      } catch (_) {}
+      renderAll();
+      focusStageTitle();
+      announce("Quiz reset.");
+    });
+
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.filterPart = pill.dataset.part;
+        state.view = "question";
+        const filtered = getFilteredQuestions();
+        if (filtered.length > 0 && !filtered.some((q) => q.id === state.currentId)) {
+          state.currentId = filtered[0].id;
+        }
+        updateFilterPills();
+        renderAll();
+        focusStageTitle();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "question") return;
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex((q) => q.id === state.currentId);
+      if (e.key === "ArrowRight" && idx > -1 && idx < filtered.length - 1) {
+        state.currentId = filtered[idx + 1].id;
+        saveState();
+        renderAll();
+        focusStageTitle();
+      } else if (e.key === "ArrowLeft" && idx > 0) {
+        state.currentId = filtered[idx - 1].id;
+        saveState();
+        renderAll();
+        focusStageTitle();
+      }
+    });
+
     loadState();
-    renderFilters();
-    renderQuiz();
+    applyTheme(document.documentElement.getAttribute("data-theme") || "paper");
+    updateFilterPills();
+    renderAll();
   </script>
 </body>
 </html>
