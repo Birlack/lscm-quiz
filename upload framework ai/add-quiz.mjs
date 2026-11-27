@@ -59,23 +59,23 @@ export function upsertQuizInIndex(indexHtml, { subject, id, title, href }) {
 
   // If index.html uses modern quiz cards
   if (indexHtml.includes('class="exam-panel"') || indexHtml.includes('class="quiz-card"')) {
-    // Check if a card with this quiz id or related business-math card already exists
+    // Check if a card with this quiz id already exists
     const cardRe = new RegExp(
-      `<article\\b(?:(?!<article)[\\s\\S])*?\\bdata-quiz-id=["'](?:${escapeRegExp(safeId)}|business-math-mid|business-management-mid)["'][\\s\\S]*?<\\/article>`,
+      `<article\\b(?:(?!<article)[\\s\\S])*?\\bdata-quiz-id=["']${escapeRegExp(safeId)}["'][\\s\\S]*?<\\/article>`,
       'i'
     );
 
     const replacementCard = `            <article class="quiz-card" data-quiz-card data-exam="mid" data-search="${safeSubject.toLowerCase()} business mathematics for management linear equations break even retail mid-exam">
               <div class="quiz-card-top">
                 <span class="subject-label"><span class="subject-dot" aria-hidden="true"></span>${safeSubject}</span>
-                <span class="meta-tag">25 Qs · Unit 1</span>
+                <span class="meta-tag">20 Qs · Unit 1</span>
               </div>
               <h3>
                 <a class="card-link" href="${safeHref}" data-quiz-id="${safeId}">
                   ${safeSubject}
                 </a>
               </h3>
-              <p class="quiz-desc">Linear Equations, Cost-Output Relationships, Break-Even &amp; Retail Applications</p>
+              <p class="quiz-desc">Linear Equations, Cost-Output Relationships, Break-Even &amp; Retail Applications (Interactive 20 Qs)</p>
               <div class="quiz-card-foot">
                 <div class="badge-row" data-badges="${safeId}"></div>
                 <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -85,11 +85,16 @@ export function upsertQuizInIndex(indexHtml, { subject, id, title, href }) {
             </article>`;
 
     if (cardRe.test(indexHtml)) {
-      let updated = indexHtml.replace(cardRe, replacementCard.trim());
-      // Also update upcoming slot in final exam if matching
+      return indexHtml.replace(cardRe, replacementCard.trim());
+    }
+
+    // Replace first upcoming slot in mid-exam panel
+    const upcomingMidRe = /(<div class="exam-panel" data-subject="Mid-exam">[\s\S]*?)(<div class="upcoming-slot">\s*<span>Subject \d+<\/span>[\s\S]*?<\/div>)/i;
+    if (upcomingMidRe.test(indexHtml)) {
+      let updated = indexHtml.replace(upcomingMidRe, `$1${replacementCard}`);
       updated = updated.replace(
-        /<span>Business Math — Final<\/span>/i,
-        `<span>${safeSubject} — Final</span>`
+        /(<span class="pill-count" id="mid-count">)(\d+)(<\/span>)/,
+        (m, p1, count, p3) => `${p1}${Number(count) + 1}${p3}`
       );
       return updated;
     }
