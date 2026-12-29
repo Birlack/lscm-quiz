@@ -152,10 +152,10 @@ function enhanceQuizHtml(html, { subject, id, title }) {
   let enhanced = html;
 
   // Add back-to-hub button in header if not already present
-  if (!enhanced.includes('brand-back') && enhanced.includes('<div class="brand">')) {
+  if (!enhanced.includes('../../index.html') && !enhanced.includes('brand-back')) {
     enhanced = enhanced.replace(
-      /(<div class="brand">[\r\n\s]*)/i,
-      `$1<a href="../../index.html" class="brand-back" title="Back to Quiz Hub" style="display:inline-flex;align-items:center;margin-right:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:0.875rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);">&larr; Hub</a>\n        `
+      /(<div class="(?:brand|brand-block|brand-group)">[\r\n\s]*)/i,
+      `$1<a href="../../index.html" class="btn brand-back" title="Back to Quiz Hub" style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;color:var(--text,var(--text-primary));text-decoration:none;font-weight:600;font-size:0.875rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border,var(--border-default));background:var(--surface,var(--surface-elevated));flex-shrink:0;">&larr; Hub</a>\n        `
     );
   }
 
@@ -266,6 +266,10 @@ export function addQuiz({ rootDir, sourcePath, subject, id, title, deploy = fals
     id: finalId,
     title: finalTitle
   });
+
+  if (!processedHtml.includes('../../index.html')) {
+    throw new Error('Quiz HTML is missing a Back to Hub link (href="../../index.html"). Add one in the header before deploying.');
+  }
 
   const relHref = `quizzes/${subjectSlug}/${finalId}.html`;
   const destPath = path.join(rootDir, 'quizzes', subjectSlug, `${finalId}.html`);

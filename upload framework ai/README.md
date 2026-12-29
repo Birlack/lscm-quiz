@@ -46,7 +46,11 @@ npm run add-quiz -- "<path-to-quiz.html>" --subject "<Subject>" --deploy
    - Finds or creates `<section class="subject-section" data-subject="<Subject>">`.
    - Adds/updates the link idempotently without duplicates.
 
-4. **Instant Deployment (`--deploy`)**:
+4. **Back to Hub Navigation (Required)**:
+   - Every deployed quiz HTML **must** include a visible Back to Hub link/button (`href="../../index.html"`) in its header matching its theme (see `AGENTS.md`).
+   - Verify the link exists before committing or pushing.
+
+5. **Instant Deployment (`--deploy`)**:
    - Stages `quizzes/` and `index.html`.
    - Commits with a clean semantic commit message (`feat(quiz): add quiz <id> - <title>`).
    - Pushes to `origin main`, triggering live deployment to GitHub Pages.
